@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuj Yadav — Portfolio</title>
+<meta name="claude:search" content="Product design portfolio website converted page for page from a PDF portfolio. A home page with a dimensioned Portfolio wordmark, about, education, skills, achievements and an index of projects, each image linking to its own project page, with a liquid cursor reveal of the real product photo over the chrome render that floods the whole tile after a moment of play, a sliding strip of achievement and experience cards that pause, tilt and reveal a photo on hover, a toolbox of software icons, and contact links that grow on hover, and new ARC-01 rover and Kinora tiles: Revive composter, Ripple meditation seat, Relay blood sample carrier, Ostra caviar packaging, More, and Creations Chord installation. Black and white layout with a top navigation bar.">
+<style>
+/* VOICE: the PDF exactly as designed, made navigable
+   IDEA: each PDF page is a web page; a quiet top bar ties them together
+   PICTURE: the PDF artwork, with live text on top in the same fonts
+   COLOUR and TYPE: white, black, grey rules; Glacial Indifference as in the PDF
+   LAYOUT: pages scale to the window width; a 56px bar above */
+@font-face{font-family:GI;src:url(fonts/glacial-indifference-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:GI;src:url(fonts/glacial-indifference-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:RB;src:url(fonts/roboto-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:RB;src:url(fonts/roboto-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:IN;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:IN;src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{color-scheme:light;--ink:#111;--mute:#6b6b6b;--line:#d9d9d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 GI,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;height:52px;width:max-content;max-width:calc(100vw - 24px);border-radius:999px;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.16));
+  -webkit-backdrop-filter:blur(16px) saturate(190%) brightness(1.06);backdrop-filter:blur(16px) saturate(190%) brightness(1.06);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 10px 34px -10px rgba(0,0,0,.28),0 2px 6px -2px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(0,0,0,.05)}
+/* liquid-glass sheen: a bright rim along the top edge and a soft caustic glow */
+.bar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 140% at 18% -30%,rgba(255,255,255,.55),transparent 55%),radial-gradient(90% 120% at 90% 130%,rgba(255,255,255,.28),transparent 60%)}
+.bar::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 42%);mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;opacity:.9}
+.bar.dark{background:linear-gradient(180deg,rgba(40,40,40,.42),rgba(20,20,20,.22));border-color:rgba(255,255,255,.22);
+  box-shadow:0 10px 34px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06)}
+.bar.dark .brand{color:#fff}.bar.dark .brand b{color:rgba(255,255,255,.6)}
+.bar.dark .menu>a,.bar.dark .menu>.dd>button{color:rgba(255,255,255,.82)}
+.bar.dark .menu>a:hover,.bar.dark .menu>.dd>button:hover{color:#fff;background:rgba(255,255,255,.14)}
+.bar.dark .menu .on{color:#fff;background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.bar,.bar .brand,.bar .menu>a,.bar .menu>.dd>button{transition:background .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.bar .in{height:100%;padding:0 8px 0 22px;display:flex;align-items:center;gap:22px}
+.brand{font-size:13px;letter-spacing:.08em;text-decoration:none;color:#111;white-space:nowrap}
+.brand b{font-weight:400;color:rgba(17,17,17,.55)}
+.menu{display:flex;align-items:center;gap:2px}
+.menu>a,.menu>.dd>button{font:inherit;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:rgba(17,17,17,.72);text-decoration:none;background:none;border:0;padding:9px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;position:relative;
+  transition:background .3s ease,color .3s ease,box-shadow .3s ease}
+.menu>a:hover,.menu>.dd>button:hover{color:#111;background:rgba(255,255,255,.35)}
+.menu .on{color:#111;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(0,0,0,.1)}
+.dd{position:relative}
+.dd button svg{margin-left:6px;vertical-align:1px;transition:transform .25s}
+.dd.open button svg{transform:rotate(180deg)}
+.list{position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,6px);min-width:240px;border-radius:18px;padding:8px;opacity:0;visibility:hidden;transition:opacity .2s,transform .25s,visibility .2s;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);
+  border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 40px -18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+.dd.open .list{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.list a{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:12px;text-decoration:none;color:#111;font-size:15px}
+.list a span,.list .soon>span{color:rgba(17,17,17,.5);font-size:13px;width:22px}
+.list .soon{display:flex;gap:14px;align-items:baseline;padding:10px 12px;color:rgba(17,17,17,.45);font-size:15px}
+.list .soon em{font-style:normal;margin-left:auto;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.list a:hover,.list a.cur{background:rgba(255,255,255,.7)}
+.menu a:focus-visible,.menu button:focus-visible,.list a:focus-visible,.brand:focus-visible{outline:2px solid #111;outline-offset:2px}
+@media(max-width:760px){.brand b{display:none}.bar .in{gap:10px;padding:0 6px 0 16px}.menu>a,.menu>.dd>button{font-size:11px;letter-spacing:.04em;padding:8px 9px}.list{left:auto;right:-40px;transform:translate(0,6px)}.dd.open .list{transform:none}}
+@media(max-width:460px){.brand{display:none}.bar .in{padding:0 6px}}
+</style>
+<header class="bar"><div class="in">
+  <a class="brand" href="#home">ANUJ YADAV <b>&nbsp;|&nbsp; PRODUCT DESIGN</b></a>
+  <nav class="menu" aria-label="Main">
+    <a href="#home" data-r="home">Home</a>
+    <div class="dd" id="dd">
+      <button type="button" aria-expanded="false" aria-controls="plist" id="ddb">Projects<svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="list" id="plist"></div>
+    </div>
+    <a href="#about" data-r="about">About me</a>
+    <a href="#contact" data-r="contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.cchero{position:relative;height:100vh;height:100svh;background:#000;overflow:hidden}
+.cchero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cchero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font-family:GI,sans-serif;text-align:center}
+.cue span{font-size:clamp(22px,3vw,34px);letter-spacing:.08em;text-transform:uppercase}
+.cue small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.cue svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.ccfly{position:fixed;z-index:200;overflow:hidden;background:#000;border-radius:8px;transition:left .85s cubic-bezier(.7,0,.2,1),top .85s cubic-bezier(.7,0,.2,1),width .85s cubic-bezier(.7,0,.2,1),height .85s cubic-bezier(.7,0,.2,1),border-radius .85s ease,opacity .35s ease}
+.ccfly video{width:100%;height:100%;object-fit:cover;display:block}
+.ach .card.opens{cursor:pointer}
+.stage{position:relative;margin:0 auto;max-width:1600px;overflow:hidden}
+.pg{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+.pg img.bg{position:absolute;left:0;width:100%;display:block;user-select:none;pointer-events:none}
+.t{position:absolute;white-space:pre;transform-origin:0 50%;color:#000;margin:0}
+.f-g{font-family:GI;font-weight:400}.f-gb{font-family:GI;font-weight:700}.f-gi{font-family:GI;font-style:italic}
+.f-r{font-family:RB;font-weight:400}.f-rb{font-family:RB;font-weight:700}.f-i{font-family:IN;font-weight:400}.f-ib{font-family:IN;font-weight:700}
+.hot{position:absolute;display:block;text-decoration:none;outline:none}
+.hot.nolink{cursor:default}
+.hot canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.tool{position:absolute;display:block}
+/* Project-page animations */
+.fxl{position:absolute;display:block;pointer-events:none;user-select:none}
+.fx-fade{opacity:0;transition:opacity 1.6s ease}
+.fx-xsec{opacity:0;transform:scale(.97);transform-origin:50% 60%;transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,1,.36,1)}
+.fx-wipe-ltr{clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.33,0,.2,1)}
+.fx-wipe-rtl{clip-path:inset(0 0 0 100%);transition:clip-path .75s cubic-bezier(.33,0,.2,1)}
+.fx-label{opacity:0;translate:0 4px;transition:opacity .45s ease,translate .45s ease}
+.fx-slideL{opacity:0;translate:-70px 0;transition:opacity .8s ease,translate 1.05s cubic-bezier(.16,1,.3,1)}
+.fx-slideT{opacity:0;translate:0 -60px;transition:opacity .8s ease,translate 1.05s cubic-bezier(.16,1,.3,1)}
+.fx-fade.in,.fx-xsec.in,.fx-label.in,.fx-slideL.in,.fx-slideT.in{opacity:1;transform:none;translate:0 0}
+.fx-wipe-ltr.in,.fx-wipe-rtl.in{clip-path:inset(0 0 0 0)}
+.fxsvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.fxpath{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset var(--dur,900ms) cubic-bezier(.45,0,.2,1)}
+.fxpath.rev{stroke-dashoffset:-1}
+.fxpath.in{stroke-dashoffset:0}
+.fxdot{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.fxdot.in{transform:scale(1)}
+.fxs{position:absolute;pointer-events:none}
+.fxp{position:absolute;overflow:hidden}
+.fxp img{width:100%;height:100%;display:block;transform:scale(1.12);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
+.fxp.in img{transform:none}
+.fxm{position:absolute;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fxm .trk{display:flex;align-items:center;width:max-content;height:100%;animation:toright var(--mqdur,46s) linear infinite}
+.fxm .grp{display:flex;align-items:center;gap:var(--gap,16px);padding-right:var(--gap,16px)}
+.fxm img{display:block;flex:none}
+@keyframes toright{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.t.fxh{opacity:0;translate:0 12px;transition:opacity .9s ease,translate 1s cubic-bezier(.22,1,.36,1)}
+.t.fxh.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.fx-fade,.fx-xsec,.fx-label,.fx-slideL,.fx-slideT,.t.fxh{opacity:1;transform:none;translate:0 0}.fx-wipe-ltr,.fx-wipe-rtl{clip-path:none}.fxpath,.fxpath.rev{stroke-dashoffset:0}.fxdot{transform:none}.fxp img{transform:none}.fxm .trk{animation:none}}
+/* Education · Skills · Achievements & experience (replaces the four-column box) */
+.ln{position:absolute;background:#535252}
+.hx{position:absolute;white-space:nowrap;font-family:GI;font-size:19.99px;line-height:24px;letter-spacing:1.9px;color:#000}
+.px{position:absolute;white-space:nowrap;font-family:GI;font-size:13px;line-height:18px;color:#000}
+.px b{font-weight:700}
+.edu{position:absolute;font-family:GI;color:#000}
+.edu p{margin:0}
+.edu .deg{font-size:12.5px;line-height:16px;color:#333}
+.edu .uni{font-size:13.5px;line-height:17px;font-weight:700}
+.edu .ed1+.ed1{margin-top:8px}
+.edu .yrs{margin-left:8px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#6b6b6b;white-space:nowrap}
+.skills{position:absolute;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px 6px;font-family:GI}
+.skills li{font-size:11.5px;line-height:14px;padding:4px 10px 3px;border:.875px solid #b9b9b9;border-radius:99px;color:#1a1a1a;white-space:nowrap;
+  transition:background .25s ease,color .25s ease,border-color .25s ease}
+.skills li:hover{background:#111;border-color:#111;color:#fff}
+.hintx{position:absolute;white-space:nowrap;font-family:GI;font-size:11px;line-height:14px;color:#535252;letter-spacing:.4px}
+.ach{position:absolute;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ach .track{display:flex;width:max-content;animation:slide var(--dur,30s) linear infinite}
+.ach .group{display:flex;gap:16px;padding-right:16px}
+.ach:has(.card:hover,.card:focus-within,.card.on) .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ach .card{pointer-events:auto;position:relative;flex:none;width:230px;display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;background:#fff;border:.875px solid #cfcfcf;border-radius:10px;outline:none;font-family:GI;color:#000;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .3s}
+.ach .card:hover,.ach .card:focus-visible,.ach .card.on{transform:translateY(-6px) rotate(var(--tilt,-2.5deg));box-shadow:0 16px 28px -14px rgba(0,0,0,.28);border-color:#000}
+.ach .card:nth-child(even){--tilt:2.5deg}
+.ach .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.ach .tag{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:#535252}
+.ach .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:.875px solid #cfcfcf;flex:none}
+.ach .ico svg{width:12px;height:12px;stroke:#000;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ach h3{margin:0;font:700 13.5px/1.25 GI,sans-serif}
+.ach .org{margin:0;font-size:11px;line-height:1.35;color:#535252}
+.ach .d{margin:2px 0 0;font-size:11px;line-height:1.45}
+.ach .ph{position:absolute;left:0;right:0;bottom:calc(100% + 10px);margin:0;width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#eee;border:.875px solid #cfcfcf;box-shadow:0 12px 26px -16px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(12px) scale(.96);transform-origin:50% 100%;pointer-events:none;clip-path:inset(100% 0 0 0 round 8px);
+  transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1),clip-path .5s cubic-bezier(.22,1,.36,1)}
+.ach .ph.link{background:none;border:0;box-shadow:none;overflow:visible;bottom:100%;padding-bottom:10px;text-decoration:none;color:#fff;display:block}
+.ach .ph.link .fr{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;position:relative;border:.875px solid #cfcfcf;box-shadow:0 12px 26px -16px rgba(0,0,0,.35);background:#eee}
+.ach .card:hover .ph.link,.ach .card.on .ph.link,.ach .card:focus-within .ph.link{pointer-events:auto;cursor:pointer}
+.ach .ph.link img{transition:transform .5s cubic-bezier(.22,1,.36,1)}.ach .ph.link:hover img{transform:scale(1.04)}
+.ach .go2{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(15,15,15,.8);color:#fff;font-size:10px;letter-spacing:.3px}
+.ach .ph img,.ach .ph video{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+.ach a.card{text-decoration:none;cursor:pointer}
+.ach a.card .ph .go2{transition:background .25s}.ach a.card:hover .ph .go2{background:#111}
+.ach a.card .ph img{transition:transform .5s cubic-bezier(.22,1,.36,1)}.ach a.card:hover .ph img{transform:scale(1.03)}
+.ach .ph.empty{display:grid;place-items:center;color:#8a8a8a;font-size:11px;border-style:dashed}
+.ach .card:hover .ph,.ach .card:focus-visible .ph,.ach .card:focus-within .ph,.ach .card.on .ph{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 8px)}
+@media (prefers-reduced-motion:reduce){.ach{overflow-x:auto;pointer-events:auto}}
+.tbi{opacity:0;transform:translateX(-28px);transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 120ms + 350ms)}
+.tbi.in{opacity:1;transform:none}
+.t.tbt{opacity:0;transition:opacity .8s ease}.t.tbt.in{opacity:1}
+.cts{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.cts.in{opacity:1;transform:none}
+.sent{position:absolute;pointer-events:none}
+.vbar{position:absolute;background:#000}
+@media (prefers-reduced-motion:reduce){.tbi,.t.tbt,.cts{opacity:1;transform:none}}
+.cts .ct{position:absolute;display:block;text-decoration:none;color:#535252;border-radius:8px;transform-origin:50% 50%;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.cts .ct img{position:absolute;display:block}
+.cts .ct .t{color:#535252}
+.cts:has(.ct:hover,.ct:focus-visible) .ct{transform:scale(.86);opacity:.5}
+.cts .ct:hover,.cts .ct:focus-visible{transform:scale(1.28)!important;opacity:1!important}
+.cts .ct:hover .t,.cts .ct:focus-visible .t{color:#111}
+.cts .ct:focus-visible{outline:1.5px solid #111;outline-offset:3px}
+.hint{position:absolute;white-space:nowrap;font-family:GI;font-size:13px;line-height:16px;color:#000}
+.hot .go{position:absolute;z-index:2;left:50%;bottom:16px;transform:translate(-50%,8px);opacity:0;white-space:nowrap;font:14px GI,sans-serif;letter-spacing:.06em;color:#fff;background:rgba(17,17,17,.86);padding:7px 14px;border-radius:99px;transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1)}
+.hot:hover .go,.hot:focus-visible .go{opacity:1;transform:translate(-50%,0)}
+.hot:focus-visible{outline:2px solid #111;outline-offset:2px}
+.ext{position:absolute;display:block}
+.pfilm{position:absolute;font-family:GI,sans-serif}
+.pfilm .k{margin:0 0 6px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.pfilm h2{margin:0;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.pfilm .s{margin:8px 0 16px;font-size:11.5px;line-height:1.5;max-width:520px;opacity:.85}
+.pfilm video{display:block;width:100%;border-radius:14px;background:#0b3a33;object-fit:cover;box-shadow:0 18px 40px -24px rgba(11,58,51,.5)}
+.ext:hover{background:rgba(0,0,0,.06);border-radius:3px}
+</style>
+<section class="cchero" id="cchero" hidden aria-label="Creations Chord installation video">
+  <video id="ccvid" src="chord-hd.mp4" poster="chord-poster.jpg" muted loop playsinline preload="none"></video>
+  <a class="cue" href="#cc-start"><span>Creations Chord</span><small>Scroll for the presentation</small>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></a>
+</section>
+
+<style>
+/* ARC-01 project page: the portfolio's white page, Glacial type and thin grey rules,
+   carrying the pitch deck's content, its orange accent and its street-scene animation */
+#arc{--a:#ff4a1c;--dk:#161616;--soft:#f1f1ef;--rule:#535252;--bandH:clamp(112px,17vh,176px);max-width:1280px;margin:0 auto;padding:104px clamp(18px,4vw,56px) 40px;font-family:GI,system-ui,sans-serif;color:#111}
+#arc[hidden]{display:none}
+body.arc-on{padding-bottom:var(--bandH,150px)}
+body.arc-on #next{margin-bottom:0}
+#arc img{display:block;width:100%;height:100%;object-fit:cover}
+#arc .o{color:var(--a)}
+#arc .top{display:flex;align-items:flex-start;gap:14px;margin-bottom:34px}
+#arc .top .n{font-size:30px;line-height:1}
+#arc .top .nm{font-size:16px;padding-top:2px}
+#arc .top .rt{margin-left:auto;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#6b6b6b;padding-top:6px;text-align:right}
+#arc section{padding:64px 0 24px}
+#arc .sh{display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:34px}
+#arc .sh span{color:var(--a)}
+#arc .sh i{flex:1;height:1px;background:var(--rule)}
+#arc .sh em{font-style:normal;color:#6b6b6b}
+#arc h1{font-weight:400;font-size:clamp(48px,7.2vw,104px);line-height:.95;letter-spacing:-.02em;margin:0}
+#arc h2{font-weight:400;font-size:clamp(30px,3.7vw,54px);line-height:1.04;letter-spacing:-.01em;margin:0}
+#arc h3{font-weight:700;font-size:19px;line-height:1.2;margin:0}
+#arc p{margin:0}
+#arc .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:40ch;color:#222}
+#arc .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b6b6b}
+#arc .note{font-size:12.5px;color:#6b6b6b;line-height:1.45}
+#arc .pill{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#arc .pill.a{background:var(--a);border-color:var(--a);color:#140703}
+#arc .pill.dk{background:var(--dk);border-color:var(--dk);color:#eee}
+#arc .row{display:flex;flex-wrap:wrap;gap:8px}
+#arc .ph{position:relative;overflow:hidden;border-radius:6px;background:#ddd}
+#arc .cap{position:absolute;left:12px;bottom:12px;background:rgba(17,17,17,.82);color:#eee;border-radius:6px;padding:7px 11px;font-size:13px;line-height:1.3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#arc .cap b{display:block;font-weight:400;color:var(--a);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1px}
+#arc .card{background:var(--dk);color:#ececec;border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+#arc .card p{font-size:14.5px;color:#b9b9b9;line-height:1.45}
+#arc .card.a{background:var(--a);color:#140703}#arc .card.a p{color:#2a0d05}
+#arc .card.l{background:var(--soft);color:#111}#arc .card.l p{color:#444}
+#arc .big{font-size:clamp(40px,4.6vw,64px);line-height:.95;letter-spacing:-.02em}
+#arc .g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+#arc .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+#arc .rv.in{opacity:1;transform:none}
+/* hero */
+#arc .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:stretch;padding-top:0}
+#arc .hero .l{display:flex;flex-direction:column;gap:30px;justify-content:space-between}
+#arc .hero .tag{font-size:clamp(20px,2vw,26px);line-height:1.25;margin-top:20px}
+#arc .hero .tag u{text-decoration:none;border-bottom:2px solid var(--a)}
+#arc .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#arc .ks div{border-top:1px solid var(--rule);padding-top:10px;font-size:14px;color:#444}
+#arc .ks b{display:block;font-weight:400;font-size:clamp(22px,2.2vw,30px);color:#111;letter-spacing:-.01em}
+#arc .hero .ph{min-height:460px}
+#arc .team{font-size:14px;color:#444;margin-top:12px}
+/* project film */
+#arc .film{padding-top:72px}
+#arc .fhd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:end;margin-bottom:24px}
+#arc .film video{display:block;width:100%;aspect-ratio:848/480;background:#111;border-radius:6px;object-fit:cover}
+/* research */
+#arc .rs{display:grid;grid-template-columns:.8fr 1.5fr;gap:clamp(20px,3vw,40px)}
+#arc .rs .l{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+#arc .st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#arc .st div{background:var(--dk);color:#fff;border-radius:6px;padding:13px 15px}
+#arc .st b{display:block;font-weight:400;font-size:32px;color:var(--a);line-height:1}
+#arc .st span{font-size:13px;color:#bbb;display:block;margin-top:4px;line-height:1.35}
+#arc .mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:280px 210px;gap:10px}
+#arc .mos .ph:first-child{grid-column:1/3}
+/* benchmark */
+#arc .bm{display:grid;grid-template-columns:1.5fr .9fr;gap:clamp(20px,3vw,40px);align-items:start}
+#arc table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px}
+#arc th{font-weight:400;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#6b6b6b;text-align:center;padding:0 6px 4px}
+#arc th:first-child{text-align:left}
+#arc .bm td{background:var(--soft);padding:10px 12px;text-align:center}
+#arc .bm td:first-child{text-align:left;border-radius:6px 0 0 6px}
+#arc .bm td:first-child small{display:block;color:#666;font-size:12.5px}
+#arc .bm td:last-child{border-radius:0 6px 6px 0}
+#arc .bm tr.us td{background:var(--dk);color:#fff}#arc .bm tr.us small{color:#aaa}
+#arc .d{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid #111;vertical-align:middle}
+#arc .d.f{background:#111}#arc .d.h{background:linear-gradient(90deg,#111 50%,transparent 50%)}
+#arc .lg .d{width:11px;height:11px;margin:0 3px 0 0;vertical-align:-1px}
+#arc .us .d{border-color:var(--a)}#arc .us .d.f{background:var(--a)}
+#arc .bm .r{display:flex;flex-direction:column;gap:18px}
+/* problem */
+#arc .pb{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3vw,40px)}
+#arc .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+#arc .chips span{background:var(--dk);color:#fff;padding:9px 15px;border-radius:6px;font-size:15px}
+#arc .chips b{font-weight:400;color:var(--a);margin-right:6px}
+#arc .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;height:300px}
+#arc .pb .r{display:flex;flex-direction:column;gap:12px}
+#arc .vs{display:flex;gap:20px;margin-top:10px}
+#arc .vbr{flex:1}
+#arc .vbr>div{height:18px;border-radius:4px;background:var(--a);margin-top:6px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.22,1,.36,1) .3s}
+#arc .vbr.n>div{background:#6a6a6a}
+#arc .rv.in .vbr>div{transform:scaleX(1)}
+#arc .pb .r .ph{flex:1;min-height:240px}
+/* pain */
+#arc .pain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#arc .pc{position:relative;border-radius:6px;overflow:hidden;height:420px;background:#222}
+#arc .pc img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+#arc .pc:hover img{transform:scale(1.04)}
+#arc .pc .tx{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(rgba(12,12,12,0),rgba(12,12,12,.94) 42%);color:#fff}
+#arc .pc .k{font-size:40px;color:var(--a);line-height:1}
+#arc .pc h3{margin:6px 0 4px}
+#arc .pc p{font-size:13.5px;color:#cfcfcf;line-height:1.4}
+#arc .hdrow{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:24px}
+/* iteration */
+#arc .it{display:grid;grid-template-columns:.8fr 1.45fr;gap:clamp(20px,3vw,40px)}
+#arc .it .im{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:520px}
+#arc .ch{display:grid;grid-template-columns:118px minmax(0,1fr) 22px minmax(0,1.3fr);align-items:center;row-gap:7px;column-gap:12px;font-size:15px;margin:24px 0}
+#arc .ch .h{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#6b6b6b}
+#arc .ch .k{font-weight:700}
+#arc .ch .x{color:#777;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+#arc .ch .b{background:var(--dk);color:#fff;border-radius:6px;padding:8px 12px}
+#arc .ch .ar{color:var(--a);text-align:center}
+#arc .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#arc .why div{background:var(--soft);border-radius:6px;padding:13px 15px}
+#arc .why em{font-style:normal;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--a)}
+#arc .why p{font-size:14px;line-height:1.4;margin-top:4px}
+/* solution */
+#arc .so{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,40px)}
+#arc .so .ph{min-height:460px}
+#arc .so .r{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+#arc .sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#arc .sp div{background:var(--dk);color:#fff;border-radius:6px;padding:13px 15px}
+#arc .sp b{display:block;font-weight:400;font-size:28px;color:var(--a);line-height:1.05}
+#arc .sp span{font-size:13px;color:#bbb}
+/* operation */
+#arc .fl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#arc .fs{background:var(--dk);color:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+#arc .fs .im{position:relative;height:170px;background:#e8e8e6}
+#arc .fs .im span{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--a);color:#140703;font-size:15px;display:flex;align-items:center;justify-content:center}
+#arc .fs .tx{padding:12px 14px 16px}
+#arc .fs em{font-style:normal;font-size:10.5px;letter-spacing:.15em;color:var(--a);text-transform:uppercase}
+#arc .fs h3{font-size:17px;margin:3px 0}
+#arc .fs p{font-size:13px;color:#bbb;line-height:1.4}
+#arc .fs.a{background:var(--a);color:#140703}#arc .fs.a em{color:#140703}#arc .fs.a p{color:#2a0d05}#arc .fs.a .im span{background:#140703;color:#fff}
+/* components */
+#arc .cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#arc .cp{background:#fff;border:1px solid #e2e2df;border-radius:6px;padding:14px 16px 18px;display:flex;flex-direction:column;gap:4px}
+#arc .cp .im{height:150px;margin-bottom:8px}
+#arc .cp .im img{object-fit:contain}
+#arc .cp em{font-style:normal;font-size:10.5px;letter-spacing:.15em;color:var(--a);text-transform:uppercase}
+#arc .cp p{font-size:13.5px;color:#444;line-height:1.4}
+#arc .also{background:var(--dk);color:#fff;border-radius:6px;padding:13px 18px;display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:12px}
+#arc .also b{font-weight:400;color:var(--a);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+/* data sheet */
+#arc .ds td{background:var(--soft);padding:10px 14px;line-height:1.35;font-size:14.5px}
+#arc .ds td:first-child{border-radius:6px 0 0 6px;background:var(--dk);color:#fff;width:210px}
+#arc .ds td:last-child{border-radius:0 6px 6px 0;text-align:center;width:64px}
+#arc .ds th{text-align:left;padding:0 14px 2px}
+/* system */
+#arc .sy{display:grid;grid-template-columns:.55fr 1.75fr;gap:clamp(20px,3vw,36px)}
+#arc .sy .l{display:flex;flex-direction:column;gap:16px}
+#arc .key{display:flex;flex-direction:column;gap:8px;font-size:14px}
+#arc .key span{display:flex;align-items:center;gap:10px}
+#arc .key i{width:30px;border-top:3px solid}
+#arc .nt{display:flex;flex-direction:column;gap:8px}
+#arc .nt div{background:var(--dk);color:#ddd;border-radius:6px;padding:11px 13px;font-size:13.5px;line-height:1.4}
+#arc .nt b{font-weight:400;color:var(--a);display:block;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:2px}
+#arc .wire{background:var(--soft);border-radius:6px;padding:14px}
+#arc .wire svg{width:100%;height:auto;display:block}
+#arc .wire .w{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1)}
+#arc .rv.in .wire .w{stroke-dashoffset:0}
+/* testing */
+#arc .te{display:grid;grid-template-columns:.9fr 1.3fr;gap:clamp(20px,3vw,36px)}
+#arc .ts{display:flex;flex-direction:column;gap:7px;margin-top:22px}
+#arc .ts div{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:6px;padding:10px 13px;font-size:14.5px}
+#arc .ts b{font-weight:400;color:var(--a)}
+#arc .ts em{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:var(--dk);color:#fff}
+#arc .ts em.y{background:var(--a);color:#140703}
+#arc .loop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#arc .loop span{background:var(--dk);color:#fff;border-radius:99px;padding:7px 13px;font-size:13px}
+#arc .loop i{font-style:normal;color:var(--a)}
+#arc .er{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px;font-size:13.5px;margin:14px 0}
+#arc .er>*{background:var(--dk);color:#ddd;padding:9px 12px;line-height:1.35}
+#arc .er .h{background:none;color:#6b6b6b;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;padding:0 4px 2px}
+#arc .er .f{background:var(--a);color:#140703}
+#arc .pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:250px}
+#arc .pp .ph{background:#fff;border:1px solid #e2e2df}
+/* form */
+#arc .fm{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,36px);align-items:start}
+#arc .fm .ph{background:#c9c9c7}#arc .fm .ph img{object-fit:contain;height:auto}
+#arc .dm{display:grid;grid-template-columns:1fr auto auto;font-size:14.5px;gap:3px;margin:20px 0}
+#arc .dm>*{background:var(--soft);padding:8px 12px}
+#arc .dm .h{background:var(--dk);color:#fff;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+#arc .fb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#arc .fb h3{font-size:16px}#arc .fb p{font-size:13px}
+/* market */
+#arc .mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+#arc .mk .card{min-height:230px;justify-content:space-between}
+#arc .mk .card p{font-size:15.5px}
+#arc .mk .card .big{color:var(--a)}#arc .mk .card.a .big{color:#140703}
+#arc .mk .ph-card{position:relative;overflow:hidden;background:#222}
+#arc .mk .ph-card img{position:absolute;inset:0;opacity:.42}
+#arc .mk .ph-card>*:not(img){position:relative}
+#arc .rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:42px}
+#arc .rm div{border-top:1px solid var(--rule);padding:14px 16px 0 0;position:relative;font-size:14.5px;color:#444}
+#arc .rm div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#111}
+#arc .rm div:first-child::before{background:var(--a)}
+#arc .rm b{display:block;font-weight:400;font-size:19px;color:#111;margin-bottom:2px}
+/* end */
+#arc .end{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);padding-bottom:40px}
+#arc .end .l{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+#arc .end .rt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#arc .end .rt span{background:var(--dk);color:#fff;border-radius:99px;padding:8px 15px;font-size:14px}
+#arc .end .rt span.on{background:var(--a);color:#140703}
+#arc .end .rt i{font-style:normal;color:var(--a)}
+#arc .end .ps{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 200px;gap:10px}
+#arc .end .ps .ph:first-child{grid-column:1/-1}
+/* the street-scene band, pinned to the bottom of the window */
+#arcband{position:fixed;left:0;right:0;bottom:0;height:var(--bandH,150px);z-index:30;background:#8e8e8b;border-top:1px solid #111;--bandH:clamp(112px,17vh,176px)}
+#arcband[hidden]{display:none}
+#arcband canvas{width:100%;height:100%;display:block}
+#arcband .chip{position:absolute;left:16px;top:10px;background:rgba(18,18,18,.9);color:#fff;border-radius:99px;padding:6px 14px 6px 11px;font:11px GI,sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px;transition:opacity .3s}
+#arcband .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff4a1c;animation:arcpu 1.4s infinite}
+@keyframes arcpu{0%{box-shadow:0 0 0 0 rgba(255,74,28,.7)}70%,100%{box-shadow:0 0 0 8px rgba(255,74,28,0)}}
+#arcband .route{position:absolute;right:16px;top:10px;background:rgba(18,18,18,.9);border-radius:99px;padding:7px 15px;display:flex;align-items:center;gap:8px;color:#888;font:10.5px GI,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#arcband .route span.on{color:#fff}
+#arcband .route i{width:20px;height:2px;background:#555}#arcband .route i.on{background:#ff4a1c}
+#arcband .prog{position:absolute;left:0;top:-3px;height:3px;background:#ff4a1c;transition:width .5s}
+@media(max-width:980px){
+  #arc .hero,#arc .rs,#arc .bm,#arc .pb,#arc .it,#arc .so,#arc .sy,#arc .te,#arc .fm,#arc .end,#arc .g2{grid-template-columns:1fr}
+  #arc .pain,#arc .mk{grid-template-columns:1fr 1fr}
+  #arc .fl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #arc .cg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #arc .hero .ph{min-height:320px;order:-1}
+  #arc .it .im{min-height:420px}
+  #arc .rm{grid-template-columns:1fr 1fr;row-gap:26px}
+}
+@media(max-width:620px){
+  #arc .pain,#arc .mk,#arc .fl,#arc .cg,#arc .why,#arc .fb,#arc .sp,#arc .st{grid-template-columns:1fr 1fr}
+  #arc .mos{grid-template-rows:200px 150px}
+  #arc .ch{grid-template-columns:90px 1fr;}
+  #arc .ch .x,#arc .ch .ar,#arc .ch .h:nth-child(2),#arc .ch .h:nth-child(3),#arc .ch>span:empty{display:none}
+  #arc .er{grid-template-columns:1fr 1fr}#arc .er>*:nth-child(3n+2){display:none}
+  #arc .tbl{overflow-x:auto}#arc .tbl table{min-width:560px}
+  #arc .ds td:first-child{width:auto}
+  #arcband .route{display:none}
+  #arc .sh em{display:none}
+  #arc .fhd{grid-template-columns:1fr}
+}
+</style>
+<main id="arc" hidden aria-label="ARC-01 project">
+  <div class="top"><span class="n">01</span><span class="nm">ARC-01</span><span class="rt">Team Offset · Product Design<br>Studio pitch · Final review</span></div>
+
+  <section class="hero" data-s="0" data-band="En route · The engine leaves the station">
+    <div class="l rv">
+      <div>
+        <h1><span class="o">Agni</span> Response Carrier.</h1>
+        <p class="tag">A tracked rover that carries the heavy kit<br>where <u>fire engines can't go.</u></p>
+      </div>
+      <div class="ks"><div><b>150–200 kg</b>payload</div><div><b>800 mm</b>wide body</div><div><b>Stairs</b>+ rubble + lanes</div></div>
+      <div>
+        <div class="row"><span class="pill a">Working prototype · 1:3</span><span class="pill dk">Field research · Mumbai Fire Brigade</span></div>
+        <p class="team">Anuj Yadav · Safa Gavankar · Sania Kagzi — Product Design</p>
+      </div>
+    </div>
+    <div class="ph rv"><img src="arc/lane_hi.webp" alt="ARC 01 loaded with a hose, extinguishers and a case in a narrow alley" style="object-position:45% 50%"><div class="cap"><b>Where the engine can't go</b>ARC 01 in a narrow lane</div></div>
+  </section>
+
+  <div class="film rv">
+    <div class="sh"><span>▶</span>Project film<i></i><em>1 min · sound on</em></div>
+    <div class="fhd"><h2>The whole project in one minute.</h2><p class="lead">From the engine stuck at the lane to the rover carrying the kit up to the fire: a short film that explains ARC-01 end to end.</p></div>
+    <video src="film/arc.mp4" poster="film/arc.jpg" controls playsinline preload="metadata" aria-label="ARC-01 project film"></video>
+  </div>
+
+  <section data-s="1" data-band="En route · Main road">
+    <div class="sh"><span>01</span>Research<i></i><em>Mumbai Fire Brigade · on site</em></div>
+    <div class="rs">
+      <div class="l rv">
+        <div><h2>We went to the people who carry the load.</h2>
+        <p class="lead" style="margin-top:16px">Station visits, kit walk-throughs and interviews with crews and the CFO.</p></div>
+        <div class="st">
+          <div><b>3</b><span>MFB stations · Byculla, Santacruz, Vikhroli</span></div>
+          <div><b>CFO</b><span>Chief Fire Officer interview</span></div>
+          <div><b>6</b><span>products benchmarked</span></div>
+          <div><b>4</b><span>mobility systems compared</span></div>
+        </div>
+      </div>
+      <div class="mos rv">
+        <div class="ph"><img src="arc/r_team.webp" alt="Team Offset at Fire Brigade Quarters, Byculla, with a GPS stamp" style="object-position:50% 55%" loading="lazy"></div>
+        <div class="ph"><img src="arc/r_talk.webp" alt="Interviewing firefighters beside an engine" loading="lazy"><div class="cap"><b>Interviews</b>Crews on the last stretch</div></div>
+        <div class="ph"><img src="arc/r_cyl.webp" alt="Officer explaining hydraulic rescue cylinders while notes are taken" loading="lazy"><div class="cap"><b>Kit walk-through</b>What goes in by hand</div></div>
+        <div class="ph"><img src="arc/r_bag.webp" alt="Officer showing a lifting bag to the team" loading="lazy"><div class="cap"><b>Weights</b>Lifting bags, cutters</div></div>
+        <div class="ph"><img src="arc/r_floor.webp" alt="Team member taking notes beside rescue equipment on the station floor" loading="lazy"><div class="cap"><b>Notes</b>Logged on site</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="2" data-band="Entering a dense neighbourhood">
+    <div class="sh"><span>02</span>Existing solutions<i></i><em>Benchmark</em></div>
+    <div class="bm">
+      <div class="tbl rv"><table>
+        <tr><th>Product</th><th>Narrow lane</th><th>Kerbs + rubble</th><th>Stairs</th><th>Heavy load</th></tr>
+        <tr><td>Zonzini Buddy<small>Wheel + track stair climber</small></td><td><i class="d h"></i></td><td><i class="d"></i></td><td><i class="d f"></i></td><td><i class="d h"></i></td></tr>
+        <tr><td>Zonzini Domino<small>Heavy-duty tracked climber</small></td><td><i class="d h"></i></td><td><i class="d h"></i></td><td><i class="d f"></i></td><td><i class="d f"></i></td></tr>
+        <tr><td>Stryker Xpedition<small>Powered stair chair</small></td><td><i class="d h"></i></td><td><i class="d"></i></td><td><i class="d f"></i></td><td><i class="d"></i></td></tr>
+        <tr><td>Pianoplan 600J<small>Heavy-load tracked climber</small></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d f"></i></td><td><i class="d f"></i></td></tr>
+        <tr><td>MFB QRV + fire bikes<small>Compact response vehicles</small></td><td><i class="d f"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d h"></i></td></tr>
+        <tr class="us"><td>ARC 01<small>Our target</small></td><td><i class="d f"></i></td><td><i class="d f"></i></td><td><i class="d f"></i></td><td><i class="d f"></i></td></tr>
+      </table></div>
+      <div class="r rv">
+        <h2>Each one solves one stretch.</h2>
+        <p class="lead">Vehicles reach the lane. Climbers handle the stairs. Nothing carries the kit through <b>road → lane → rubble → stairs</b> in one go.</p>
+        <div class="card a"><h3>The opportunity</h3><p>Bridge the gap between vehicle access and human access.</p></div>
+        <p class="note lg"><i class="d f"></i> full &nbsp; <i class="d h"></i> partial &nbsp; <i class="d"></i> no — team assessment from product research</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="3" data-band="Lane too narrow · The engine stops here">
+    <div class="sh"><span>03</span>The problem<i></i><em>The last-mile gap</em></div>
+    <div class="pb">
+      <div class="rv">
+        <h2 style="font-size:clamp(36px,5vw,72px)">The engine stops. <span class="o">The fire doesn't.</span></h2>
+        <p class="lead" style="margin-top:20px;max-width:44ch">Big vehicles work on main roads. The last few hundred metres — lanes, kerbs, rubble, stairs — are done on foot, with the kit on someone's back.</p>
+        <div class="chips"><span><b>01</b>Narrow lanes</span><span><b>02</b>Kerbs + rubble</span><span><b>03</b>Stairs + upper floors</span></div>
+        <div class="duo"><div class="ph"><img src="arc/r_shelf.webp" alt="Rescue kit packed on engine shelves" style="object-position:50% 45%" loading="lazy"><div class="cap"><b>Inside the engine</b>Bags, cases, tools</div></div><div class="ph"><img src="arc/r_point.webp" alt="Firefighter pointing out kit stored high in an engine locker" style="object-position:50% 40%" loading="lazy"><div class="cap"><b>Stored high</b>Lifted down, then carried</div></div></div>
+      </div>
+      <div class="r rv">
+        <div class="card">
+          <span class="lab" style="color:var(--a)">Mumbai · peak hours</span>
+          <span class="big">~20 min</span>
+          <p>average fire response, against a 6–7 minute norm.</p>
+          <div class="vs">
+            <div class="vbr n"><span class="lab" style="color:#aaa">Norm</span><div style="width:33%"></div></div>
+            <div class="vbr"><span class="lab" style="color:#aaa">Actual</span><div style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="ph"><img src="arc/r_ext.webp" alt="Firefighter pointing at extinguishers and tools stored in an engine locker" style="object-position:50% 45%" loading="lazy"><div class="cap"><b>Byculla station</b>All of this leaves the engine by hand</div></div>
+        <p class="note">Sources: Free Press Journal; ScienceDirect (2023) study on emergency-vehicle access in Mumbai's informal settlements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="4" data-band="The crew carries the kit by hand">
+    <div class="sh"><span>04</span>Pain points<i></i><em>Seen at MFB stations</em></div>
+    <div class="hdrow rv"><h2>Tired before the rescue begins.</h2>
+      <p class="lead" style="max-width:48ch;font-size:16px"><b>Who feels it:</b> firefighters in dense areas, people on upper floors. <b>Who buys:</b> municipal fire services, NDRF, state teams.</p></div>
+    <div class="pain rv">
+      <div class="pc"><img src="arc/r_officer.webp" alt="Officer beside hydraulic cutters and spreaders mounted in an engine" loading="lazy"><div class="tx"><div class="k">01</div><h3>Fatigue before the fire</h3><p>Cutters, spreaders and hose reels go up the stairs on shoulders.</p></div></div>
+      <div class="pc"><img src="arc/r_gen.webp" alt="Heavy generator on a slide-out tray in a fire engine" loading="lazy"><div class="tx"><div class="k">02</div><h3>Time lost on foot</h3><p>Generators, cases, cylinders — every trip back costs minutes.</p></div></div>
+      <div class="pc"><img src="arc/r_locker.webp" alt="Equipment packed tightly into an engine locker" loading="lazy"><div class="tx"><div class="k">03</div><h3>Nothing rolls it in</h3><p>Kit is packed to fit the engine — not to cross kerbs, rubble or steps.</p></div></div>
+      <div class="pc"><img src="arc/r_fb19.webp" alt="Firefighter and officer opening an engine locker" loading="lazy"><div class="tx"><div class="k">04</div><h3>Response ends at the vehicle</h3><p>Once the engine stops, everything moves at walking pace.</p></div></div>
+    </div>
+  </section>
+
+  <section data-s="5" data-band="The last few hundred metres, on foot">
+    <div class="sh"><span>05</span>Iteration<i></i><em>What changed since CIA 1</em></div>
+    <div class="it">
+      <div class="im rv">
+        <div class="ph" style="background:#dfe3ea"><img src="arc/boom.webp" alt="CIA 1 concept: six-wheel boomerang linkage" style="object-fit:contain" loading="lazy"><div class="cap"><b>CIA 1</b>6-wheel boomerang linkage</div></div>
+        <div class="ph"><img src="arc/stairs.webp" alt="Updated concept: tracked rover on stairs" style="object-position:50% 55%" loading="lazy"><div class="cap"><b>Now</b>Angled-track carrier on stairs</div></div>
+      </div>
+      <div class="rv">
+        <h2>Wheels out. <span class="o">Tracks in.</span></h2>
+        <div class="ch">
+          <span class="h">Area</span><span class="h">CIA 1</span><span></span><span class="h">Updated</span>
+          <span class="k">Mobility</span><span class="x">6 × 12" wheels + linkage</span><span class="ar">→</span><span class="b">Angled continuous tracks</span>
+          <span class="k">Control</span><span class="x">On-board + remote</span><span class="ar">→</span><span class="b">Phone app + remote, auto-stop</span>
+          <span class="k">Navigation</span><span class="x">Manual only</span><span class="ar">→</span><span class="b">LiDAR path mapping + self-routing</span>
+          <span class="k">Vision</span><span class="x">None</span><span class="ar">→</span><span class="b">ESP32-CAM live feed to operator</span>
+          <span class="k">Deck</span><span class="x">Open frame</span><span class="ar">→</span><span class="b">Perforated grip deck + sliding rails</span>
+          <span class="k">Power</span><span class="x">Not defined</span><span class="ar">→</span><span class="b">48 V LiFePO4, ~4 h per charge</span>
+          <span class="k">Proof</span><span class="x">Concept render</span><span class="ar">→</span><span class="b">1:3 working prototype</span>
+        </div>
+        <div class="why">
+          <div><em>Mobility study</em><p>Wheels lose grip on stair edges and rubble. Tracks keep contact.</p></div>
+          <div><em>Station visits</em><p>Kit varies by call, so the deck became modular with rails.</p></div>
+          <div><em>Safety</em><p>Remote driving needs a fail-safe: auto-stop and a physical E-stop.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="6" data-band="ARC 01 deployed · The gear goes on the deck">
+    <div class="sh"><span>06</span>The solution<i></i><em>Introducing ARC 01</em></div>
+    <div class="so">
+      <div class="ph rv"><img src="arc/hero.webp" alt="Firefighters loading a hose reel and kit onto ARC 01 beside a fire engine" loading="lazy"><div class="cap"><b>At the engine</b>Load once. Walk in light.</div></div>
+      <div class="r rv">
+        <div><span class="pill a">One carrier · road, lane, rubble, stairs</span>
+        <h2 style="margin-top:18px">Firefighters load the gear. <span class="o">The rover carries it in.</span></h2></div>
+        <p class="lead">Crews walk in light and arrive with their energy for the rescue — not spent on the stairs.</p>
+        <div class="sp">
+          <div><b>150–200 kg</b><span>payload, full scale</span></div>
+          <div><b>1 m × 800 mm</b><span>footprint for narrow lanes</span></div>
+          <div><b>48 V</b><span>LiFePO4 · ~4 h per charge</span></div>
+          <div><b>₹5–7 L</b><span>target price vs ~₹9 L</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="7" data-band="Through the lane · The crew walks light">
+    <div class="sh"><span>07</span>Operation<i></i><em>Updated operating flow</em></div>
+    <div class="hdrow rv"><h2>Engine to incident in six moves.</h2><p class="lead" style="font-size:16px;max-width:46ch">Three speed modes: <b>Road</b> (fast), <b>Lane</b> (controlled), <b>Stair</b> (low and steady).</p></div>
+    <div class="fl rv">
+      <div class="fs"><div class="im"><img src="arc/hero.webp" alt="Kit loaded at the engine" style="object-position:62% 50%" loading="lazy"><span>1</span></div><div class="tx"><em>Load</em><h3>At the engine</h3><p>Kit goes onto the grip deck; rails hold it.</p></div></div>
+      <div class="fs"><div class="im"><img src="arc/d_ctrl.webp" alt="Phone control app for the rover" loading="lazy"><span>2</span></div><div class="tx"><em>Drive</em><h3>Phone or remote</h3><p>Wi-Fi drive with the live camera feed.</p></div></div>
+      <div class="fs"><div class="im"><img src="arc/lane.webp" alt="Rover in a narrow lane" loading="lazy"><span>3</span></div><div class="tx"><em>Navigate</em><h3>Narrow lanes</h3><p>800 mm body fits; LiDAR plans the route.</p></div></div>
+      <div class="fs"><div class="im"><img src="arc/terrain.webp" alt="Rover crossing rubble" style="object-position:55% 50%" loading="lazy"><span>4</span></div><div class="tx"><em>Cross</em><h3>Kerbs + rubble</h3><p>Angled tracks ride over debris and water.</p></div></div>
+      <div class="fs a"><div class="im"><img src="arc/stairs.webp" alt="Rover on stairs" loading="lazy"><span>5</span></div><div class="tx"><em>Climb</em><h3>Stairs</h3><p>Stair mode: slow, low, tilt watched.</p></div></div>
+      <div class="fs"><div class="im"><img src="arc/deliver.webp" alt="Firefighter beside the loaded rover" style="object-position:40% 50%" loading="lazy"><span>6</span></div><div class="tx"><em>Deliver</em><h3>At the door</h3><p>Kit arrives. The crew arrives fresh.</p></div></div>
+    </div>
+    <div class="row rv" style="margin-top:16px;align-items:center"><span class="pill dk">Safety</span><span class="pill">Auto-stop on signal loss</span><span class="pill">Physical E-stop</span><span class="pill">Tip-over cut-off</span></div>
+  </section>
+
+  <section data-s="8" data-band="800 mm body · Fits where the engine can't">
+    <div class="sh"><span>08</span>Components<i></i><em>Mapped to operating functions</em></div>
+    <div class="hdrow rv"><h2>Every function, a part.</h2><p class="note" style="max-width:50ch;font-size:13.5px">The 1:3 test build. Full-scale equivalents noted where they change.</p></div>
+    <div class="cg rv">
+      <div class="cp"><div class="im"><img src="arc/c_esp32.webp" alt="ESP32 DevKit board" loading="lazy"></div><em>Think</em><h3>ESP32 DevKit</h3><p>Main brain: hosts the Wi-Fi app, reads sensors, drives the motors.</p></div>
+      <div class="cp"><div class="im"><img src="arc/c_cam.webp" alt="ESP32-CAM board" loading="lazy"></div><em>See</em><h3>ESP32-CAM</h3><p>OV2640 camera — live video to the operator's phone.</p></div>
+      <div class="cp"><div class="im"><img src="arc/c_driver.webp" alt="BTS7960 motor driver" loading="lazy"></div><em>Drive power</em><h3>BTS7960 driver ×2</h3><p>PWM speed + direction for each track side.</p></div>
+      <div class="cp"><div class="im"><img src="arc/c_motor.webp" alt="12 V geared motor" loading="lazy"></div><em>Move</em><h3>12 V geared motor ×2</h3><p>One per track; skid steering. 48 V planetary at full scale.</p></div>
+      <div class="cp"><div class="im"><img src="arc/c_batt.webp" alt="3S Li-ion battery pack" loading="lazy"></div><em>Energy</em><h3>3S Li-ion 11.1 V</h3><p>Main supply, low in the bay. 48 V LiFePO4 at full scale.</p></div>
+    </div>
+    <div class="also rv"><b>Also on board</b><span>HC-SR04 ×2 → LiDAR · obstacle distance</span><span>MPU6050 · tilt on stairs</span><span>LM2596 · 5 V rail</span><span>E-stop · instant cut-off</span><span>LEDs + buzzer</span></div>
+  </section>
+
+  <section data-s="9" data-band="Operator drives from the phone app">
+    <div class="sh"><span>09</span>Data sheet<i></i><em>Key ratings · 1:3 test build</em></div>
+    <div class="hdrow rv"><h2>Data sheet.</h2><p class="note" style="font-size:13.5px">Ratings from manufacturer data sheets; full data sheets attached in documentation.</p></div>
+    <div class="tbl ds rv"><table>
+      <tr><th>Component</th><th>Key ratings</th><th>Job in ARC 01</th><th style="text-align:center">Qty</th></tr>
+      <tr><td>ESP32 DevKit V1</td><td>Dual-core 240 MHz · Wi-Fi + BT · 3.3 V logic</td><td>Control app, sensor fusion, motor PWM</td><td>1</td></tr>
+      <tr><td>ESP32-CAM</td><td>OV2640 2 MP · 5 V in · Wi-Fi stream</td><td>Live first-person video</td><td>1</td></tr>
+      <tr><td>BTS7960 H-bridge</td><td>5.5–27 V · up to 43 A peak · PWM to 25 kHz</td><td>Left / right track drive</td><td>2</td></tr>
+      <tr><td>DC geared motor</td><td>12 V · high-torque gearbox</td><td>Track drive sprockets</td><td>2</td></tr>
+      <tr><td>HC-SR04</td><td>5 V · 2–400 cm range · ~15 mA</td><td>Obstacle distance</td><td>2</td></tr>
+      <tr><td>MPU6050</td><td>3-axis gyro + accel · I²C</td><td>Tilt + stair angle</td><td>1</td></tr>
+      <tr><td>LM2596 buck</td><td>4.5–40 V in · 3 A out</td><td>5 V logic rail</td><td>1</td></tr>
+      <tr><td>Battery · 3S Li-ion</td><td>11.1 V nominal → full scale 48 V 100 Ah LiFePO4</td><td>Main power</td><td>1</td></tr>
+      <tr><td>E-stop + LEDs</td><td>Latching mushroom switch · 12 V LED pods</td><td>Safety cut-off, visibility</td><td>1 + 2</td></tr>
+    </table></div>
+  </section>
+
+  <section data-s="10" data-band="Live camera feed to the operator">
+    <div class="sh"><span>10</span>System<i></i><em>Final block diagram + wiring</em></div>
+    <div class="sy">
+      <div class="l rv">
+        <h2>How it's wired.</h2>
+        <p class="lead" style="font-size:16px">One battery feeds two worlds: high current to the tracks, a clean 5 V rail to the brain.</p>
+        <div class="key"><span><i style="border-color:#ff4a1c"></i>Power · 11.1 V / 5 V</span><span><i style="border-color:#111"></i>Signal · GPIO</span><span><i style="border-color:#111;border-top-style:dashed"></i>Wireless · Wi-Fi</span></div>
+        <div class="nt">
+          <div><b>Common ground</b>Battery, buck, drivers and ESP32 share one GND.</div>
+          <div><b>Echo divider</b>HC-SR04 echo (5 V) goes through a 1k/2k divider to 3.3 V.</div>
+          <div><b>E-stop</b>Cuts only the motor rail, so the ESP32 stays on to report.</div>
+        </div>
+        <p class="note">Proposed pin map for the 1:3 build.</p>
+      </div>
+      <div class="wire rv">
+      <svg viewBox="0 0 1180 540" font-family="IN, system-ui, sans-serif" font-weight="700" role="img" aria-label="Wiring diagram: battery through E-stop to two BTS7960 drivers and motors; buck converter to ESP32 and ESP32-CAM; ESP32 GPIO to drivers, ultrasonic sensors, MPU6050, LEDs and buzzer">
+       <defs><marker id="arcA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#121212"/></marker>
+       <marker id="arcAo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff4a1c"/></marker></defs>
+       <g stroke-width="3" fill="none" stroke="#ff4a1c">
+        <path class="w" pathLength="1" d="M95 132V176" marker-end="url(#arcAo)"/>
+        <path class="w" pathLength="1" d="M95 232V284" marker-end="url(#arcAo)"/>
+        <path class="w" pathLength="1" d="M170 205H200V106H904V116" marker-end="url(#arcAo)"/>
+        <path class="w" pathLength="1" d="M960 224V252" marker-end="url(#arcAo)"/>
+        <path class="w" pathLength="1" d="M170 330H426" marker-end="url(#arcAo)"/>
+        <path class="w" pathLength="1" d="M300 330V96" marker-end="url(#arcAo)"/>
+       </g>
+       <g stroke-width="2.5" fill="none" stroke="#121212">
+        <path class="w" pathLength="1" d="M646 172H814" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M646 308H814" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M646 409H814" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M646 462H814" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M990 172H1034" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M990 308H1034" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M500 470V488" marker-end="url(#arcA)"/>
+        <path class="w" pathLength="1" d="M600 470V488" marker-end="url(#arcA)"/>
+        <path d="M536 72V126" stroke-dasharray="7 6" marker-end="url(#arcA)"/>
+        <path d="M370 52H446" stroke-dasharray="7 6" marker-end="url(#arcA)"/>
+       </g>
+       <g font-size="13" fill="#ff4a1c"><text x="640" y="98">11.1 V motor rail · via E-stop</text><text x="180" y="322">5 V</text><text x="308" y="200">5 V</text><text x="106" y="160">11.1 V</text><text x="968" y="244" font-size="11.5">B+</text></g>
+       <g font-size="12.5" fill="#121212"><text x="654" y="164">GPIO 25 · 26 · 27</text><text x="654" y="186" font-size="11" fill="#555" font-weight="400">RPWM · LPWM · EN</text><text x="654" y="300">GPIO 32 · 33 · 14</text><text x="654" y="322" font-size="11" fill="#555" font-weight="400">RPWM · LPWM · EN</text><text x="654" y="401">5 TRIG · 18 ECHO</text><text x="654" y="454">21 SDA · 22 SCL</text><text x="994" y="164" font-size="11">M+ M−</text><text x="994" y="300" font-size="11">M+ M−</text><text x="544" y="104">Wi-Fi</text><text x="380" y="44">video</text></g>
+       <rect x="20" y="52" width="150" height="80" rx="12" fill="#161616"/><text x="95" y="88" fill="#fff" font-size="17" text-anchor="middle">Battery</text><text x="95" y="110" fill="#aaa" font-size="12.5" text-anchor="middle" font-weight="400">3S Li-ion 11.1 V</text>
+       <rect x="20" y="178" width="150" height="52" rx="10" fill="#ff4a1c"/><text x="95" y="210" fill="#140703" font-size="15" text-anchor="middle">E-STOP</text>
+       <rect x="20" y="286" width="150" height="86" rx="12" fill="#161616"/><text x="95" y="322" fill="#fff" font-size="16" text-anchor="middle">LM2596 buck</text><text x="95" y="344" fill="#aaa" font-size="12.5" text-anchor="middle" font-weight="400">11.1 V → 5 V</text>
+       <rect x="226" y="20" width="144" height="74" rx="10" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="298" y="52" font-size="15" text-anchor="middle">ESP32-CAM</text><text x="298" y="72" font-size="12" fill="#555" text-anchor="middle" font-weight="400">OV2640 · stream</text>
+       <rect x="450" y="20" width="172" height="52" rx="10" fill="#fff" stroke="#121212" stroke-width="2" stroke-dasharray="6 5"/><text x="536" y="52" font-size="15" text-anchor="middle">Phone app</text>
+       <rect x="430" y="130" width="216" height="340" rx="14" fill="#ff4a1c"/>
+       <text x="538" y="270" fill="#140703" font-size="30" text-anchor="middle">ESP32</text><text x="538" y="292" fill="#2a0d05" font-size="13" text-anchor="middle" font-weight="400">DevKit · main controller</text>
+       <g font-size="12" fill="#140703"><text x="442" y="334">VIN 5V</text><text x="442" y="354">GND</text></g>
+       <rect x="818" y="120" width="172" height="104" rx="12" fill="#161616"/><text x="904" y="160" fill="#fff" font-size="15" text-anchor="middle">BTS7960 · Left</text><text x="904" y="182" fill="#aaa" font-size="11.5" text-anchor="middle" font-weight="400">B+ B− · 43 A peak</text><text x="904" y="202" fill="#aaa" font-size="11.5" text-anchor="middle" font-weight="400">VCC 5V · GND</text>
+       <rect x="818" y="256" width="172" height="104" rx="12" fill="#161616"/><text x="904" y="296" fill="#fff" font-size="15" text-anchor="middle">BTS7960 · Right</text><text x="904" y="318" fill="#aaa" font-size="11.5" text-anchor="middle" font-weight="400">B+ B− · 43 A peak</text><text x="904" y="338" fill="#aaa" font-size="11.5" text-anchor="middle" font-weight="400">VCC 5V · GND</text>
+       <rect x="1038" y="142" width="128" height="60" rx="10" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="1102" y="168" font-size="14" text-anchor="middle">Motor L</text><text x="1102" y="186" font-size="11.5" fill="#555" text-anchor="middle" font-weight="400">12 V geared</text>
+       <rect x="1038" y="278" width="128" height="60" rx="10" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="1102" y="304" font-size="14" text-anchor="middle">Motor R</text><text x="1102" y="322" font-size="11.5" fill="#555" text-anchor="middle" font-weight="400">12 V geared</text>
+       <rect x="818" y="382" width="172" height="54" rx="10" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="904" y="406" font-size="14" text-anchor="middle">HC-SR04 ×2</text><text x="904" y="424" font-size="11.5" fill="#555" text-anchor="middle" font-weight="400">echo via 1k/2k divider</text>
+       <rect x="818" y="446" width="172" height="54" rx="10" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="904" y="470" font-size="14" text-anchor="middle">MPU6050</text><text x="904" y="488" font-size="11.5" fill="#555" text-anchor="middle" font-weight="400">tilt · I²C</text>
+       <rect x="440" y="490" width="120" height="44" rx="8" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="500" y="508" font-size="13" text-anchor="middle">LEDs</text><text x="500" y="524" font-size="11" fill="#555" text-anchor="middle" font-weight="400">GPIO 4 · MOSFET</text>
+       <rect x="570" y="490" width="100" height="44" rx="8" fill="#fff" stroke="#121212" stroke-width="1.5"/><text x="620" y="508" font-size="13" text-anchor="middle">Buzzer</text><text x="620" y="524" font-size="11" fill="#555" text-anchor="middle" font-weight="400">GPIO 13</text>
+       <rect x="20" y="404" width="380" height="112" rx="10" fill="#161616"/>
+       <text x="36" y="430" fill="#ff4a1c" font-size="11" letter-spacing="1.4">CONTROL LOOP</text>
+       <text x="36" y="456" fill="#fff" font-size="13.5" font-weight="400">App command → ESP32 → PWM to drivers</text>
+       <text x="36" y="478" fill="#fff" font-size="13.5" font-weight="400">Distance + tilt checked every loop</text>
+       <text x="36" y="500" fill="#fff" font-size="13.5" font-weight="400">No command for 500 ms → motors stop</text>
+      </svg>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="11" data-band="Crossing rubble · Tracks keep contact">
+    <div class="sh"><span>11</span>Test rig<i></i><em>Breadboard testing + error elimination</em></div>
+    <div class="te">
+      <div class="rv">
+        <h2>Test one system at a time.</h2>
+        <div class="ts">
+          <div><b>1</b>Power rails: battery, buck, common ground<em>Rig</em></div>
+          <div><b>2</b>Motor direction + PWM speed, each side<em>Rig</em></div>
+          <div><b>3</b>Wi-Fi app control + latency<em>Rig</em></div>
+          <div><b>4</b>Sensor reads: ultrasonic + IMU tilt<em>Rig</em></div>
+          <div><b>5</b>Failsafe: signal loss → stop<em>Rig</em></div>
+          <div><b>6</b>Track geometry on steps<em class="y">1:3 tested</em></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="loop"><span>Observe</span><i>→</i><span>Isolate the module</span><i>→</i><span>Fix</span><i>→</i><span>Re-test</span><i>→</i><span>Log it</span></div>
+        <div class="er">
+          <span class="h">Failure point</span><span class="h">Likely cause</span><span class="h">Fix</span>
+          <span>ESP32 resets as motors start</span><span>Voltage dip on a shared supply</span><span class="f">Separate 5 V buck, common ground, capacitor at driver</span>
+          <span>Rover drifts to one side</span><span>Motor speed mismatch</span><span class="f">Per-side PWM trim in code</span>
+          <span>Track slips on stair edge</span><span>Low tension, shallow lugs</span><span class="f">Re-tension; deepen angled lugs</span>
+          <span>Laggy or dropped control</span><span>Blocking code, weak Wi-Fi</span><span class="f">Non-blocking loop + timeout that stops motors</span>
+        </div>
+        <div class="pp"><div class="ph"><img src="arc/proto1.webp" alt="3D-printed track modules" style="object-fit:contain" loading="lazy"><div class="cap"><b>1:3 build</b>3D-printed track modules</div></div><div class="ph"><img src="arc/proto2.webp" alt="Prototype track on test" loading="lazy"><div class="cap"><b>Rig</b>Track geometry on steps</div></div></div>
+        <p class="note" style="margin-top:10px">Each fix is filmed and photographed on the rig for process documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="12" data-band="Climbing the stairs">
+    <div class="sh"><span>12</span>Design form<i></i><em>Fabrication + build</em></div>
+    <div class="fm">
+      <div class="ph rv"><img src="arc/spec.webp" alt="Annotated render: deck and rails, tracks, battery bay" loading="lazy"></div>
+      <div class="rv">
+        <h2>Built to carry the load.</h2>
+        <div class="dm"><span class="h">Dimension</span><span class="h">Full scale</span><span class="h">1:3 build</span>
+          <span>Length</span><span>1000 mm</span><span>~333 mm</span>
+          <span>Width</span><span>800 mm</span><span>~267 mm</span>
+          <span>Payload</span><span>150–200 kg</span><span>test loads</span></div>
+        <div class="fb">
+          <div class="card"><h3>Tracks</h3><p>3D-printed modules + drive wheels at 1:3; angled profile for step edges.</p></div>
+          <div class="card"><h3>Deck + rails</h3><p>Perforated grip deck, red sliding rails for fast load / unload.</p></div>
+          <div class="card"><h3>Battery bay</h3><p>Central and low, between the tracks, for stability on stairs.</p></div>
+          <div class="card a"><h3>Modular mounts</h3><p>Hose reel, patient carrier, camera, heat sensor.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-s="13" data-band="At the fire · The crew arrives fresh">
+    <div class="sh"><span>13</span>Market + roadmap<i></i><em>From prototype to pilot</em></div>
+    <h2 class="rv">Fire services already spend on the last mile.</h2>
+    <div class="mk rv">
+      <div class="card a"><span class="big">₹5–7 L</span><p>our target price per unit, vs ~₹9 L for existing specialised kit</p></div>
+      <div class="card ph-card"><img src="arc/r_crew.webp" alt="" loading="lazy"><span class="big">52</span><p style="color:#eee">Mumbai Fire Brigade stations (35 fire + 17 mini) — first market</p></div>
+      <div class="card"><span class="big">₹227 cr</span><p>BMC PEER programme, already funding drones and robots</p></div>
+      <div class="card"><span class="big">$2.0 B</span><p>India fire + safety equipment market, 2025 → $3.2 B by 2034</p></div>
+    </div>
+    <div class="rm rv">
+      <div><b>Now</b>1:3 prototype, MFB field research</div>
+      <div><b>3 months</b>Track layout, chassis, motor + gearbox</div>
+      <div><b>6 months</b>Full-scale build; stairs, kerbs, rubble, slopes</div>
+      <div><b>12 months</b>3-unit MFB pilot (₹15–21 L)</div>
+    </div>
+  </section>
+
+  <section class="end" data-s="14" data-band="Fire out · Small scale, big impact">
+    <div class="l rv">
+      <div><h1>Small scale.<br><span class="o">Big impact.</span></h1>
+      <p class="lead" style="margin-top:22px">ARC 01 takes the weight off the people who run toward the fire.</p></div>
+      <div class="rt"><span>Engine</span><i>→</i><span>Lane</span><i>→</i><span>Rubble</span><i>→</i><span>Stairs</span><i>→</i><span class="on">Fire</span></div>
+      <p style="font-size:17px">Team Offset — Anuj Yadav · Safa Gavankar · Sania Kagzi</p>
+    </div>
+    <div class="ps rv">
+      <div class="ph"><img src="arc/r_teamcrop.webp" alt="Team Offset at Byculla fire station" style="object-position:50% 35%" loading="lazy"><div class="cap"><b>Team Offset</b>Byculla Fire Brigade HQ</div></div>
+      <div class="ph"><img src="arc/lane.webp" alt="Rover in a narrow lane" loading="lazy"></div>
+      <div class="ph"><img src="arc/stairs.webp" alt="Rover on stairs" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+<div id="arcband" hidden aria-hidden="true">
+  <div class="prog"></div>
+  <canvas></canvas>
+  <div class="chip">En route</div>
+  <div class="route"><span data-r="0">Engine</span><i data-r="1"></i><span data-r="1">Lane</span><i data-r="2"></i><span data-r="2">Stairs</span><i data-r="3"></i><span data-r="3">Fire</span></div>
+</div>
+
+
+<script>
+/* ARC-01 page: the pitch deck's street scene, pinned to the bottom of the window.
+   Each section of the page is one scene; scrolling moves the engine, the crew and the rover along. */
+window.ARC = (() => {
+  const page = document.getElementById('arc'), band = document.getElementById('arcband');
+  const cv = band.querySelector('canvas'), ctx = cv.getContext('2d');
+  const chip = band.querySelector('.chip'), prog = band.querySelector('.prog');
+  const secs = [...page.querySelectorAll('section[data-s]')], N = secs.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, slideT = 0, running = false, raf = 0, io = null, rio = null;
+  let W = 1600, dpr = 1; const H = 240, CY = 120;
+  const RT = [0,0,0,0,0,0,1,1,1,1,1,1,2,3,3];
+  const go = i => {
+    i = Math.max(0, Math.min(N - 1, i)); if (i === cur) return;
+    cur = i; slideT = 0;
+    const lbl = secs[cur].dataset.band; chip.style.opacity = 0; setTimeout(() => { chip.textContent = lbl; chip.style.opacity = 1; }, 220);
+    prog.style.width = ((cur + 1) / N * 100) + '%';
+    band.querySelectorAll('.route [data-r]').forEach(e => e.classList.toggle('on', +e.dataset.r <= RT[cur]));
+  };
+  function sizeCanvas() {
+    const r = cv.getBoundingClientRect(); if (!r.height) return;
+    const k = r.height / H, d = window.devicePixelRatio || 1;
+    W = r.width / k; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); dpr = cv.width / W;
+  }
+  const LANE0 = 2880, LANE1 = 3140, BLD = 6060, WIDE = 46, NAR = 20;
+  const rh = x => { if (x < LANE0) return WIDE; if (x < LANE1) { const t = (x - LANE0) / (LANE1 - LANE0), s = t * t * (3 - 2 * t); return WIDE + (NAR - WIDE) * s; } return NAR; };
+  let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const RO = ['#7d7d79','#8b705f','#6f7174','#9a8f84','#76695e','#858a8c','#a0826d'];
+  const houses = [], trees = [], stones = [], rubble = [];
+  for (let x = -1400; x < 2700; x += 34 + R() * 40) {
+    const zone = x < 1500;
+    for (const side of [-1, 1]) {
+      if (R() < (zone ? .75 : .3)) { const off = WIDE + 16 + 8 + R() * 44; trees.push({x: x + R() * 20, y: CY + side * off, r: 10 + R() * 9, c: R()}); }
+      if (R() < .35) stones.push({x: x + R() * 30, y: CY + side * (WIDE + 4 + R() * 12), r: 2 + R() * 4, a: R() * 6});
+    }
+  }
+  function addHouses(from, to, flush) {
+    for (const side of [-1, 1]) {
+      let x = from;
+      while (x < to) {
+        const w = flush ? 40 + R() * 46 : 52 + R() * 60, gap = flush ? 2 + R() * 3 : 14 + R() * 40;
+        const inner = flush ? Math.max(rh(x), rh(x + w)) + 3 : WIDE + 24;
+        if (!flush && R() < .25) { x += w + gap; continue; }
+        const d = Math.min(flush ? 120 - inner : 120 - inner - 4, 42 + R() * 80);
+        const y = side < 0 ? CY - inner - d : CY + inner;
+        houses.push({x, y, w, h: d, c: RO[Math.floor(R() * RO.length)], tank: R() < .45, tarp: R() < .22, box: R() < .4, rid: R() < .6, t1: R(), t2: R()});
+        x += w + gap;
+      }
+    }
+  }
+  addHouses(1450, LANE0 - 60, false); addHouses(LANE0 - 60, BLD, true);
+  for (let i = 0; i < 46; i++) { const x = 5200 + R() * 260; rubble.push({x, y: CY + (R() * 2 - 1) * (NAR + 6), r: 2.5 + R() * 6, a: R() * 6, c: R() < .5 ? '#6f6a64' : '#8a837a'}); }
+  for (let i = 0; i < 8; i++) rubble.push({x: 5210 + R() * 240, y: CY + (R() * 2 - 1) * NAR, r: 9 + R() * 6, a: R() * 6, c: '#7a746c', slab: 1});
+  const SL = [{cx:200,dr:34,dm:600},{cx:1050,dr:34,dm:500},{cx:1900,dr:28,dm:400},{cx:3060},{cx:3060},{cx:3060},{cx:3120},
+    {cx:3620,dr:26,dm:300},{cx:4100,dr:26,dm:300},{cx:4560,dr:22,dm:220},{cx:4880,dr:18,dm:160},{cx:5130,dr:22,dm:260},{cx:6200},{cx:6700},{cx:6700}];
+  const cam = {x: SL[0].cx}, truck = {x: SL[0].cx - 240, dist: 0}, rover = {x: 0, y: CY, show: false, dist: 0, sc: 1};
+  const crew = [0, 1, 2].map(i => ({x: 0, y: CY, show: false, ph: i * 1.7, dir: 0}));
+  let floorT = 0, lastT = 0, T = 0;
+  const ease = (k, dt) => 1 - Math.exp(-k * dt);
+  const inRubble = x => x > 5190 && x < 5470;
+  function update(dt) {
+    T += dt; slideT += dt;
+    const S = SL[cur], tx = S.cx + Math.min(slideT * (S.dr || 0), S.dm || 0);
+    cam.x += (tx - cam.x) * ease(1.15, dt);
+    const ptx = truck.x; truck.x = Math.min(cam.x - 240, 2815); truck.dist += Math.abs(truck.x - ptx);
+    let rx = null;
+    if (cur >= 6) rx = cur === 6 ? 2985 : cur === 12 ? 6300 : cur >= 13 ? 6610 : cam.x + 150;
+    if (rx !== null) {
+      if (!rover.show) { rover.show = true; rover.x = truck.x; }
+      const p = rover.x; rover.x += (rx - rover.x) * ease(cur === 6 ? 1.1 : 1.6, dt); rover.dist += Math.abs(rover.x - p);
+    } else rover.show = false;
+    rover.y = CY + (inRubble(rover.x) ? Math.sin(T * 22) * 1.6 : 0);
+    const onStairs = rover.x > 6150 && rover.x < 6460;
+    rover.sc += ((onStairs ? 1.18 : 1) - rover.sc) * ease(2, dt);
+    if (cur === 12) floorT += dt; else if (cur < 12) floorT = 0;
+    crew.forEach((c, i) => {
+      let t = null;
+      if (cur >= 3 && cur <= 5) { const pace = Math.sin(T * .8 + i * 2) * 10; t = [[2905 + pace, CY - 26], [2940 - pace, CY + 24], [2985 + pace, CY - 6]][i]; c.carry = true; c.mood = 0; }
+      else if (cur === 6) { t = [[2925, CY - 28], [2945, CY + 30], [3045, CY + 8]][i]; c.carry = false; c.mood = 1; }
+      else if (cur >= 7 && cur <= 12) { t = [rover.x - 50 - i * 30, CY + (i % 2 ? 6 : -6)]; c.carry = false; c.mood = 1; }
+      else if (cur >= 13) { t = [[6700, CY - 30], [6688, CY + 26], [6650, CY + 42]][i]; c.carry = false; c.mood = 1; }
+      if (t) {
+        if (!c.show) { c.show = true; c.x = truck.x + 20; c.y = CY + (i - 1) * 10; }
+        const px = c.x, py = c.y;
+        c.x += (t[0] - c.x) * ease(cur >= 7 && cur <= 12 ? 1.6 : 1.4, dt); c.y += (t[1] - c.y) * ease(1.6, dt);
+        const sp = Math.hypot(c.x - px, c.y - py) / Math.max(dt, 1e-3);
+        c.ph += dt * (sp > 4 ? 9 : (c.carry ? 3 : 0));
+        if (sp > 2) c.dir = Math.atan2(c.y - py, c.x - px); else if (cur >= 13) c.dir = Math.atan2(110 - c.y, 6830 - c.x);
+      } else c.show = false;
+    });
+  }
+  const sx = wx => wx - cam.x + W / 2;
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const vis = (x, w = 200) => x + w > cam.x - W / 2 - 40 && x - w < cam.x + W / 2 + 40;
+  function poly(x, y, r, a, n) { ctx.beginPath(); for (let i = 0; i < n; i++) { const an = a + i / n * 6.283, r2 = r * (.75 + .25 * Math.sin(a * 3 + i * 2.1)); ctx.lineTo(x + Math.cos(an) * r2, y + Math.sin(an) * r2); } ctx.fill(); }
+  function drawGround() {
+    ctx.fillStyle = '#93938f'; ctx.fillRect(0, 0, W, H);
+    const x0 = cam.x - W / 2 - 20, x1 = cam.x + W / 2 + 20;
+    ctx.fillStyle = '#a8a8a3'; ctx.beginPath();
+    for (let x = x0; x <= x1; x += 12) ctx.lineTo(sx(x), CY - rh(x) - (x < LANE0 ? 12 : 3));
+    for (let x = x1; x >= x0; x -= 12) ctx.lineTo(sx(x), CY + rh(x) + (x < LANE0 ? 12 : 3)); ctx.fill();
+    ctx.fillStyle = '#3c3c3b'; ctx.beginPath();
+    for (let x = x0; x <= x1; x += 12) ctx.lineTo(sx(x), CY - rh(x));
+    for (let x = x1; x >= x0; x -= 12) ctx.lineTo(sx(x), CY + rh(x)); ctx.fill();
+    if (x1 > LANE0) { ctx.beginPath();
+      for (let x = Math.max(x0, LANE0); x <= x1; x += 12) ctx.lineTo(sx(x), CY - rh(x));
+      for (let x = x1; x >= Math.max(x0, LANE0); x -= 12) ctx.lineTo(sx(x), CY + rh(x)); ctx.fillStyle = '#5b5a57'; ctx.fill(); }
+    ctx.strokeStyle = '#d8d8d2'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) { ctx.beginPath(); for (let x = x0; x <= Math.min(x1, BLD); x += 12) ctx.lineTo(sx(x), CY + s * rh(x)); ctx.stroke(); }
+    ctx.fillStyle = '#e9e9e2';
+    for (let x = Math.floor(x0 / 60) * 60; x < Math.min(x1, LANE0 - 40); x += 60) ctx.fillRect(sx(x), CY - 1.5, 30, 3);
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.setLineDash([3, 7]);
+    ctx.beginPath(); for (let x = Math.max(x0, LANE1); x <= Math.min(x1, BLD); x += 12) ctx.lineTo(sx(x), CY); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function drawTrees() {
+    for (const t of trees) { if (!vis(t.x)) continue; const x = sx(t.x);
+      ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.arc(x + 4, t.y + 5, t.r, 0, 7); ctx.fill();
+      ctx.fillStyle = t.c < .5 ? '#6e7a5d' : '#7c8664'; ctx.beginPath(); ctx.arc(x, t.y, t.r, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(x - t.r * .3, t.y - t.r * .3, t.r * .55, 0, 7); ctx.fill(); }
+    for (const s of stones) { if (!vis(s.x)) continue; ctx.fillStyle = '#6c6a66'; poly(sx(s.x), s.y, s.r, s.a, 6); }
+  }
+  function drawHouses() {
+    for (const h of houses) { if (!vis(h.x, 140)) continue; const x = sx(h.x);
+      ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(x + 4, h.y + 4, h.w, h.h);
+      ctx.fillStyle = h.c; ctx.fillRect(x, h.y, h.w, h.h);
+      ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1.2; ctx.strokeRect(x + .5, h.y + .5, h.w - 1, h.h - 1);
+      if (h.rid) { ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.beginPath();
+        if (h.w > h.h) { ctx.moveTo(x + 4, h.y + h.h / 2); ctx.lineTo(x + h.w - 4, h.y + h.h / 2); } else { ctx.moveTo(x + h.w / 2, h.y + 4); ctx.lineTo(x + h.w / 2, h.y + h.h - 4); } ctx.stroke(); }
+      if (h.tarp) { ctx.fillStyle = '#4f6c8c'; ctx.fillRect(x + h.w * .15, h.y + h.h * (.2 + h.t1 * .3), h.w * .5, h.h * .35); }
+      if (h.tank) { const tx = x + 6 + h.t1 * (h.w - 16), ty = h.y + 8 + h.t2 * (h.h - 18); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.arc(tx + 2, ty + 3, 6, 0, 7); ctx.fill(); ctx.fillStyle = '#1d1d1d'; ctx.beginPath(); ctx.arc(tx, ty, 6, 0, 7); ctx.fill(); ctx.strokeStyle = '#444'; ctx.beginPath(); ctx.arc(tx, ty, 3, 0, 7); ctx.stroke(); }
+      if (h.box) { ctx.fillStyle = '#d9d9d4'; ctx.fillRect(x + h.w * .6, h.y + h.h * .12 + h.t2 * h.h * .5, 10, 7); }
+    }
+  }
+  function drawRubble() { for (const r of rubble) { if (!vis(r.x)) continue; ctx.fillStyle = 'rgba(0,0,0,.25)'; poly(sx(r.x) + 2, r.y + 2, r.r, r.a, r.slab ? 4 : 6); ctx.fillStyle = r.c; poly(sx(r.x), r.y, r.r, r.a, r.slab ? 4 : 6); } }
+  function drawBuilding() {
+    if (!vis(BLD, 1400)) return; const bx = sx(BLD);
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(bx + 6, 6, 1400, H);
+    ctx.fillStyle = '#585856'; ctx.fillRect(bx, 0, 1400, H);
+    ctx.strokeStyle = '#2e2e2d'; ctx.lineWidth = 4; ctx.strokeRect(bx + 6, 6, 1388, H - 12);
+    ctx.fillStyle = '#8c8b87'; ctx.fillRect(bx, CY - NAR - 2, 520, 2 * NAR + 4);
+    const s0 = sx(6150), s1 = sx(6460);
+    ctx.fillStyle = '#b7b6b1'; ctx.fillRect(s0, CY - 32, s1 - s0, 64);
+    ctx.strokeStyle = '#2e2e2d'; ctx.lineWidth = 3; ctx.strokeRect(s0, CY - 32, s1 - s0, 64);
+    const off = cur === 12 && floorT < 6.4 ? (T * 40) % 14 : 0;
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1.5;
+    for (let x = s0 + off; x < s1; x += 14) { ctx.beginPath(); ctx.moveTo(x, CY - 32); ctx.lineTo(x, CY + 32); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; for (let x = s0 + off; x < s1; x += 28) ctx.fillRect(x, CY - 32, 7, 64);
+    ctx.fillStyle = '#2e2e2d'; ctx.font = '700 11px IN, sans-serif'; ctx.fillText('STAIR CORE', s0 + 8, CY - 38);
+    const f0 = sx(6560);
+    ctx.fillStyle = '#86817b'; ctx.fillRect(f0, CY - 86, 480, 172);
+    ctx.strokeStyle = '#2e2e2d'; ctx.lineWidth = 4; ctx.strokeRect(f0, CY - 86, 480, 172);
+    ctx.fillStyle = '#86817b'; ctx.fillRect(f0 - 4, CY - NAR, 8, 2 * NAR);
+    ctx.fillStyle = '#2e2e2d'; ctx.fillText(cur === 12 ? 'FLOOR ' + Math.min(20, 1 + Math.floor(floorT * 3)) + ' / 20' : 'FLOOR 20', f0 + 10, CY - 72);
+    ctx.fillStyle = 'rgba(30,20,10,.35)'; ctx.beginPath(); ctx.ellipse(sx(6830), 110, 90, 60, 0, 0, 7); ctx.fill();
+  }
+  function drawFire() {
+    const fx = sx(6830), fy = 110; if (fx < -200 || fx > W + 200) return;
+    const out = cur === 14;
+    for (let i = 0; i < 16; i++) { const p = (T * .18 + i / 16) % 1; const x = fx - p * 170 - 20 * Math.sin(i), y = fy - p * 95 + 8 * Math.sin(i * 3), r = 10 + p * 34;
+      ctx.fillStyle = `rgba(${out ? '215,215,215' : '60,58,56'},${(1 - p) * (out ? .15 : .32)})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+    if (out) return;
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + T * .6, d = 14 + 8 * Math.sin(T * 5 + i); const x = fx + Math.cos(a) * d, y = fy + Math.sin(a) * d * .8, r = 14 + 5 * Math.sin(T * 9 + i * 1.7);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,230,120,.95)'); g.addColorStop(.5, 'rgba(255,110,30,.8)'); g.addColorStop(1, 'rgba(255,74,28,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+    const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 70); g.addColorStop(0, 'rgba(255,200,90,.55)'); g.addColorStop(1, 'rgba(255,74,28,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, 70, 0, 7); ctx.fill();
+  }
+  function drawTruck() {
+    const x = sx(truck.x); if (x < -120 || x > W + 120) return;
+    const L = 150, Wd = 56; ctx.save(); ctx.translate(x, CY);
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; rr(-L / 2 + 5, -Wd / 2 + 6, L, Wd, 7); ctx.fill();
+    ctx.fillStyle = '#111'; for (const wx of [-48, -26, 46]) for (const s of [-1, 1]) ctx.fillRect(wx - 9, s * Wd / 2 - (s > 0 ? 2 : 4), 18, 6);
+    ctx.fillStyle = '#d4301b'; rr(-L / 2, -Wd / 2, L, Wd, 7); ctx.fill();
+    ctx.fillStyle = '#a92412'; rr(L / 2 - 36, -Wd / 2, 36, Wd, [0, 7, 7, 0]); ctx.fill();
+    ctx.fillStyle = '#1c2429'; rr(L / 2 - 14, -Wd / 2 + 6, 9, Wd - 12, 3); ctx.fill();
+    ctx.fillStyle = '#bdbdb8'; ctx.fillRect(-L / 2 + 8, -9, L - 52, 3); ctx.fillRect(-L / 2 + 8, 6, L - 52, 3);
+    for (let i = -L / 2 + 12; i < L / 2 - 48; i += 10) ctx.fillRect(i, -9, 2, 18);
+    ctx.fillStyle = '#8f1c0e'; ctx.fillRect(-L / 2 + 6, -Wd / 2 + 5, 22, 10); ctx.fillRect(-L / 2 + 6, Wd / 2 - 15, 22, 10);
+    const f = Math.floor(T * 4) % 2;
+    ctx.fillStyle = f ? '#ff3b2a' : '#3d7bff'; rr(L / 2 - 31, -Wd / 2 + 4, 6, (Wd - 8) / 2, 2); ctx.fill();
+    ctx.fillStyle = f ? '#3d7bff' : '#ff3b2a'; rr(L / 2 - 31, 0, 6, (Wd - 8) / 2, 2); ctx.fill();
+    const g = ctx.createRadialGradient(L / 2 - 28, 0, 0, L / 2 - 28, 0, 46); g.addColorStop(0, f ? 'rgba(255,60,40,.35)' : 'rgba(60,120,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(L / 2 - 28, 0, 46, 0, 7); ctx.fill();
+    if (cur < 3) { ctx.fillStyle = 'rgba(255,250,210,.18)'; ctx.beginPath(); ctx.moveTo(L / 2, -20); ctx.lineTo(L / 2 + 70, -34); ctx.lineTo(L / 2 + 70, -4); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(L / 2, 20); ctx.lineTo(L / 2 + 70, 34); ctx.lineTo(L / 2 + 70, 4); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  function drawRover() {
+    if (!rover.show) return; const x = sx(rover.x); if (x < -80 || x > W + 80) return;
+    ctx.save(); ctx.translate(x, rover.y); ctx.scale(rover.sc, rover.sc);
+    const L = 50, Wd = 36;
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; rr(-L / 2 + 3 + (rover.sc - 1) * 20, -Wd / 2 + 4 + (rover.sc - 1) * 20, L, Wd, 4); ctx.fill();
+    for (const s of [-1, 1]) { ctx.fillStyle = '#121212'; rr(-L / 2 - 2, s > 0 ? Wd / 2 - 9 : -Wd / 2, L + 4, 9, 4); ctx.fill();
+      ctx.fillStyle = '#3a3a3a'; const o = (rover.dist * .9) % 6; for (let i = -L / 2 + o; i < L / 2; i += 6) ctx.fillRect(i, s > 0 ? Wd / 2 - 8 : -Wd / 2 + 1, 2, 7); }
+    ctx.fillStyle = '#2b2b2b'; ctx.fillRect(-L / 2 + 2, -Wd / 2 + 9, L - 4, Wd - 18);
+    ctx.fillStyle = '#4a4a4a'; for (let i = -L / 2 + 5; i < L / 2 - 4; i += 5) for (let j = -Wd / 2 + 11; j < Wd / 2 - 10; j += 4) ctx.fillRect(i, j, 3, 1.4);
+    ctx.strokeStyle = '#e5341c'; ctx.lineWidth = 2.2; rr(-L / 2 + 2, -Wd / 2 + 8, L - 4, Wd - 16, 3); ctx.stroke();
+    if (cur >= 6) {
+      const hose = cur < 13;
+      ctx.fillStyle = '#d8321e'; ctx.beginPath(); ctx.arc(-8, 0, hose ? 8 : 5, 0, 7); ctx.fill(); ctx.strokeStyle = '#8c1d10'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(-8, 0, hose ? 5 : 3, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#d8321e'; ctx.beginPath(); ctx.arc(9, -5, 3.4, 0, 7); ctx.arc(9, 5, 3.4, 0, 7); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(9, -5, 1.5, 0, 7); ctx.arc(9, 5, 1.5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#161616'; ctx.fillRect(15, -6, 7, 12);
+    }
+    ctx.fillStyle = '#fff6cf'; ctx.fillRect(L / 2, -Wd / 2 + 10, 2.5, 4); ctx.fillRect(L / 2, Wd / 2 - 14, 2.5, 4);
+    ctx.restore();
+  }
+  function drawHose() {
+    if (cur < 13 || !rover.show) return; const a = crew[0]; if (!a.show) return;
+    ctx.strokeStyle = '#d8321e'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sx(rover.x) - 8, rover.y); ctx.bezierCurveTo(sx(rover.x) + 10, rover.y - 40, sx(a.x) - 30, a.y + 10, sx(a.x) + 6, a.y); ctx.stroke();
+    if (cur === 13) { const nx = sx(a.x) + 12, ny = a.y, fx = sx(6830), fy = 110;
+      for (let i = 0; i < 22; i++) { const p = (T * 1.6 + i / 22) % 1; const x = nx + (fx - nx) * p, y = ny + (fy - ny) * p - Math.sin(p * 3.14) * 14 + Math.sin(i * 7) * p * 8;
+        ctx.fillStyle = `rgba(170,215,255,${.85 - p * .5})`; ctx.beginPath(); ctx.arc(x, y, 1.6 + p * 2.4, 0, 7); ctx.fill(); } }
+  }
+  function drawCrew(c, i) {
+    if (!c.show) return; const x = sx(c.x); if (x < -40 || x > W + 40) return;
+    const bob = cur === 14 ? Math.abs(Math.sin(T * 6 + i)) * -5 : 0;
+    ctx.save(); ctx.translate(x, c.y + bob);
+    ctx.save(); ctx.rotate(c.dir || 0);
+    const sw = Math.sin(c.ph) * 4;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(3, 4, 8, 13, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.arc(sw, -11, 3.4, 0, 7); ctx.arc(-sw, 11, 3.4, 0, 7); ctx.fill();
+    if (c.carry) { ctx.fillStyle = '#d8321e'; ctx.beginPath(); ctx.arc(-2, i % 2 ? -17 : 17, 7.5, 0, 7); ctx.fill(); ctx.strokeStyle = '#8c1d10'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(-2, i % 2 ? -17 : 17, 4, 0, 7); ctx.stroke(); ctx.fillStyle = '#161616'; ctx.fillRect(-11, -5, 6, 10); }
+    ctx.fillStyle = '#232323'; ctx.beginPath(); ctx.ellipse(0, 0, 6.5, 11.5, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#e6c229'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-1, -10); ctx.lineTo(-1, 10); ctx.stroke();
+    ctx.fillStyle = '#e9b923'; ctx.beginPath(); ctx.arc(1.5, 0, 5.6, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c79a14'; ctx.beginPath(); ctx.arc(-2, 0, 2.2, 0, 7); ctx.fill();
+    ctx.restore();
+    if (c.carry) { const p = (T * 1.4 + i * .3) % 1; ctx.fillStyle = `rgba(150,200,255,${1 - p})`; ctx.beginPath(); ctx.arc(9 + p * 4, -6 + p * 8, 1.8, 0, 7); ctx.fill(); }
+    const by = -25;
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, by, 8.5, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-2, by + 7); ctx.lineTo(0, by + 12); ctx.lineTo(3, by + 7); ctx.fill();
+    ctx.fillStyle = '#121212'; ctx.beginPath(); ctx.arc(-2.8, by - 2, 1.1, 0, 7); ctx.arc(2.8, by - 2, 1.1, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#121212'; ctx.lineWidth = 1.4; ctx.beginPath();
+    if (c.mood) ctx.arc(0, by + .5, 3.6, .2 * Math.PI, .8 * Math.PI); else ctx.arc(0, by + 5.4, 3.4, 1.2 * Math.PI, 1.8 * Math.PI); ctx.stroke();
+    if (!c.mood) { ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-4.4, by - 4.6); ctx.lineTo(-1.6, by - 3.6); ctx.moveTo(4.4, by - 4.6); ctx.lineTo(1.6, by - 3.6); ctx.stroke(); }
+    ctx.restore();
+  }
+  function drawLabels() {
+    ctx.font = '700 11px IN, sans-serif';
+    const lx = sx(LANE1 + 20);
+    if (cur >= 3 && cur <= 6 && lx > 0 && lx < W) {
+      ctx.fillStyle = 'rgba(18,18,18,.88)'; rr(lx - 4, CY + NAR + 10, 148, 24, 12); ctx.fill(); ctx.fillStyle = '#ff4a1c'; ctx.fillText('LANE · TOO NARROW', lx + 8, CY + NAR + 26);
+      ctx.strokeStyle = '#ff4a1c'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(lx - 30, CY - NAR - 4); ctx.lineTo(lx - 30, CY + NAR + 4); ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (cur === 12) { const f = Math.min(20, 1 + Math.floor(floorT * 3)), x = sx(rover.x);
+      ctx.fillStyle = 'rgba(18,18,18,.9)'; rr(x - 40, CY + 46, 104, 24, 12); ctx.fill(); ctx.fillStyle = f >= 20 ? '#ff4a1c' : '#fff'; ctx.fillText((f >= 20 ? 'REACHED · FL ' : 'CLIMBING · FL ') + f, x - 30, CY + 62); }
+  }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawGround(); drawTrees(); drawHouses(); drawBuilding(); drawRubble(); drawTruck(); drawHose(); drawRover(); crew.forEach(drawCrew); drawFire(); drawLabels();
+    const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(142,142,139,.65)'); g.addColorStop(Math.min(.2, 90 / W), 'rgba(142,142,139,0)'); g.addColorStop(Math.max(.8, 1 - 90 / W), 'rgba(142,142,139,0)'); g.addColorStop(1, 'rgba(142,142,139,.65)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function frame(now) {
+    raf = 0; if (!running) return;
+    const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    if (reduce) { for (let k = 0; k < 40; k++) update(.1); } else update(dt);
+    draw();
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (running && !raf) raf = requestAnimationFrame(t => { lastT = t; frame(t); }); };
+  const onResize = () => { sizeCanvas(); if (reduce) kick(); };
+  // which section is the reader on: the one crossing a line 45% down the window
+  const pick = () => {
+    const line = innerHeight * .45; let best = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) best = i; });
+    if (best !== cur) { go(best); if (reduce) kick(); }
+  };
+  let pk = 0; const onScroll = () => { if (!pk) pk = requestAnimationFrame(() => { pk = 0; pick(); }); };
+  return {
+    start() {
+      page.hidden = false; band.hidden = false; document.body.classList.add('arc-on');
+      cur = -1; go(0); cam.x = SL[0].cx; truck.x = cam.x - 240; rover.show = false; crew.forEach(c => c.show = false);
+      chip.textContent = secs[0].dataset.band;
+      running = true; sizeCanvas(); pick(); kick();
+      addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onResize);
+      rio && rio.disconnect();
+      rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold: .15, rootMargin: '0px 0px -8% 0px'});
+      page.querySelectorAll('.rv').forEach(x => rio.observe(x));
+    },
+    stop() {
+      running = false; cancelAnimationFrame(raf); raf = 0;
+      page.hidden = true; band.hidden = true; document.body.classList.remove('arc-on');
+      removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); rio && rio.disconnect();
+    }
+  };
+})();
+</script>
+
+<main class="stage" id="stage" aria-live="polite"><div class="pg" id="pg"></div></main>
+
+<style>
+.next{max-width:1600px;margin:0 auto;border-top:1px solid var(--line);display:none;justify-content:space-between;align-items:center;gap:16px;padding:28px clamp(16px,4vw,48px) 40px}
+.next.show{display:flex}
+.next a{text-decoration:none;color:var(--ink);font-size:15px;letter-spacing:.04em}
+.next a small{display:block;color:var(--mute);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.next a:last-child{text-align:right}
+.next a:hover{text-decoration:underline;text-underline-offset:4px}
+.load{padding:80px 20px;text-align:center;color:var(--mute)}
+</style>
+<nav class="next" id="next" aria-label="More projects"></nav>
+<noscript><p class="load">This portfolio needs JavaScript to show its pages.</p></noscript>
+
+<script>
+{
+  const PROJECTS = [
+    {r:'arc', n:'01', name:'ARC-01'},
+    {r:'kinora', n:'02', name:'Kinora'},
+    {r:'revive', n:'03', name:'Revive'},
+    {r:'ripple', n:'04', name:'Ripple'},
+    {r:'relay', n:'05', name:'Relay'},
+    {r:'ostra', n:'06', name:'Ostra'},
+    {r:'more', n:'07', name:'More'}
+  ];
+  const LIVE = PROJECTS.filter(p => !p.soon);   // projects that have a page
+  // Everything below the old four-column box moved down to make room for the achievements section
+  const SH_AT = 1197, SH_BY = 145, CUT = 1385, EXTRA = 254;
+  const Y = y => y >= CUT ? +(y + SH_BY + EXTRA).toFixed(2) : y >= SH_AT ? +(y + SH_BY).toFixed(2) : y;
+  // Index tiles on the home page (PDF points) → project pages
+  const HOT = [
+    {r:'revive', x:117, y:1395, w:220, h:393},
+    {r:'ripple', x:360, y:1392, w:295, h:201},
+    {r:'relay',  x:360, y:1619, w:295, h:171},
+    {r:'ostra',  x:678, y:1394, w:204, h:166},
+    {r:'more',   x:678, y:1577, w:217, h:213}
+  ].map(t => ({...t, y: Y(t.y)}));
+  // New index row (final page points), opened up between "Itinerary for today" and the grid
+  // x, y, w, h: the reveal tile (photo + background); c: the chrome render inside it; lc: label colour once revealed
+  const NEWTILES = [
+    {r:'arc', name:'ARC-01', chrome:'new/arc-chrome.webp', c:[194.7, 1597, 333, 162], x:136, y:1569, w:391.7, h:190.7, lc:'#fff', lab:[[156, 1587, 29.99, '01'], [150, 1621, 13, 'ARC-01']]},
+    {r:'kinora', name:'Kinora', chrome:'new/kinora-chrome.webp', c:[559, 1581, 248.6, 178.7], x:543, y:1569, w:334, h:190.7, lc:'#1f5d50', lab:[[822, 1591, 29.99, '02'], [816, 1625, 13, 'Kinora']]}
+  ];
+  const ANCHOR = {about: 600, achievements: 1093, contact: Y(1860)};
+  /* Education · Skills · Achievements & experience: the new middle section (PDF points) */
+  const ACH = [
+    {tag:'Award', icon:'trophy', img:'award.webp', pos:'50% 55%', alt:'Anuj holding the Stellar Student award', title:'Stellar Student Award', org:'Atlas SkillTech University', d:'For excelling in academics while staying active across extracurriculars.'},
+    {tag:'Achievement', icon:'trophy', img:'barcelona.webp', pos:'50% 45%', link:'https://www.instagram.com/reel/DYHi-5txBKP/', cta:'Click to watch the reel', alt:'Team with the Ripple seat at the Barcelona Furniture Hackathon', title:'Winner', org:'Barcelona Furniture Design Hackathon', d:'Won with a concept developed around Catalan Modernism.'},
+    {tag:'Experience', icon:'brief', video:'chord.mp4', img:'chord-poster.jpg', open:'creations-chord', alt:'Walkthrough of the Creations Chord Diwali installation', title:'Design Curator Intern', org:'Buzzaar Marketing Solutions', d:'One-month internship as an Installation Designer, working on retail and mall installations.'},
+    {tag:'Achievement', icon:'star', img:'bkc.webp', link:'https://www.instagram.com/p/DgFecm4FpGr/', cta:'Click to view on Instagram', alt:'BKC Moves post: Reimagining BKC Innovation Challenge', title:'Special Jury Mention', org:'BKC Moves Hackathon', d:'Recognised by the jury for reimagining mobility and the commuter experience in BKC.'},
+    {tag:'Position', icon:'stage', img:'stage.webp', pos:'55% 50%', alt:'Anuj on stage in a spotlight', title:'Senior Director', org:'Cultural Club – Stage', d:'Led and coordinated cultural events, performances, and cross-disciplinary collaborations.'},
+    {tag:'Experience', icon:'pulse', img:'medha-team.webp', link:'https://steriloopp.netlify.app', cta:'Click to visit the website', alt:'Team at the MEDHA 2026 medical device hackathon', title:'Participant', org:'MEDHA 2026 National Medical Hackathon, MICE Labs', d:'Selected for a national-level medical hackathon, developing healthcare-focused design solutions.'}
+  ];
+  const ICONS = {
+    trophy:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
+    star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    stage:'<path d="M3 5h18M5 5v6c0 4 3 6 7 6s7-2 7-6V5"/><path d="M9 10c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5M12 17v4"/>',
+    brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>'
+  };
+  const SEC = {top: 905.6, bottom: SH_AT + SH_BY + .5, left: 56.5, right: 965.75, div: 1103, cards: 1125};
+  const ABOUT_HTML = () => {
+    const L = (x, y, w, h) => `<div class="ln" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
+    const P = (x, y, t) => `<span class="px" style="left:${x}px;top:${y}px">${t}</span>`;
+    const H = (x, y, t) => `<span class="hx" style="left:${x}px;top:${y}px">${t}</span>`;
+    let h = L(SEC.left, SEC.top, .875, SEC.bottom - SEC.top) + L(SEC.right, SEC.top, .875, SEC.bottom - SEC.top) + L(SEC.left, SEC.div, SEC.right - SEC.left + .875, .875);
+    // labels in the left column; details aligned with the "I am Anuj…" paragraph (x 285)
+    // the column line beside the photo carries on through this row, so the grid above continues
+    h += L(671.1, SEC.top, .875, SEC.div - SEC.top);
+    // Education: aligned with the "I am Anuj" paragraph
+    h += H(285, 930, 'EDUCATION') +
+      `<div class="edu" style="left:285px;top:961px;width:360px">` +
+        `<div class="ed1"><p class="uni">Atlas SkillTech University</p><p class="deg">Bachelor of Design, Product Design <span class="yrs">2023 – Ongoing</span></p></div>` +
+        `<div class="ed1"><p class="uni">SIES – Arts</p><p class="deg">High school</p></div>` +
+        `<div class="ed1"><p class="uni">Billabong High International School</p><p class="deg">Schooling up to Grade 10</p></div></div>`;
+    // Skills: aligned with the photo's left edge
+    h += H(706.4, 930, 'SKILLS') +
+      `<ul class="skills" style="left:706.4px;top:961px;width:232px">` +
+      ['Creativity &amp; Innovation', 'Collaboration &amp; Teamwork', 'Digital Rendering', 'CAD Modeling', 'Material Handling'].map(t => `<li>${t}</li>`).join('') + `</ul>`;
+    // cards: the strip box reaches up over the text so photos can pop up above a card
+    const ST = SEC.cards - 172;
+    h += `<div class="ach" id="ach" style="left:${SEC.left + 1}px;top:${ST}px;width:${SEC.right - SEC.left - 1}px;height:${SEC.bottom - ST - 4}px;padding-top:172px">` +
+         `<div class="track"><div class="group">` + ACH.map(cardHTML).join('') + `</div></div></div>`;
+    return h;
+  };
+  const arrow2 = '<svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8"/></svg>';
+  const cardHTML = i => {
+    const pos = esc(i.pos || '50% 50%');
+    const media = i.video ? `<figure class="ph" style="--pos:${pos}"><video src="${esc(i.video)}" poster="${esc(i.img)}" muted loop playsinline preload="metadata" aria-label="${esc(i.alt)}"></video></figure>`
+      : i.link ? `<figure class="ph" style="--pos:${pos}"><img src="${esc(i.img)}" alt="${esc(i.alt)}"><span class="go2">${esc(i.cta)} ${arrow2}</span></figure>`
+      : i.img ? `<figure class="ph" style="--pos:${pos}"><img src="${esc(i.img)}" alt="${esc(i.alt)}"></figure>`
+      : `<figure class="ph empty"><span>Photo to come</span></figure>`;
+    const inner = `${media}<div class="top"><span class="tag">${esc(i.tag)}</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[i.icon]}</svg></span></div>` +
+      `<h3>${esc(i.title)}</h3><p class="org">${esc(i.org)}</p><p class="d">${esc(i.d)}</p>`;
+    if (i.link) return `<a class="card linked" href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="${esc(i.title)}, ${esc(i.org)}: ${esc(i.cta)}">${inner}</a>`;
+    if (i.open) return `<article class="card opens" tabindex="0" role="link" data-open="${esc(i.open)}" aria-label="${esc(i.title)}, ${esc(i.org)}: open the installation">${inner}</article>`;
+    return `<article class="card" tabindex="0">${inner}</article>`;
+  };
+  const flyOpen = card => {
+    if (document.querySelector('.ccfly')) return;
+    const src = card.querySelector('video'), ph = card.querySelector('.ph');
+    const shown = ph && parseFloat(getComputedStyle(ph).opacity) > .5;
+    const r = (shown ? ph : card).getBoundingClientRect();
+    const fly = document.createElement('div'); fly.className = 'ccfly';
+    Object.assign(fly.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+    const v = document.createElement('video'); v.src = 'chord-hd.mp4'; v.poster = 'chord-poster.jpg'; v.muted = true; v.loop = true; v.playsInline = true;
+    if (src && src.currentTime) v.currentTime = src.currentTime;
+    fly.appendChild(v); document.body.appendChild(fly); { const pl = v.play(); if (pl) pl.catch(() => {}); }
+    fly.getBoundingClientRect();
+    Object.assign(fly.style, {left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px'});
+    setTimeout(() => {
+      location.hash = '#' + card.dataset.open;
+      const hv = document.getElementById('ccvid');
+      try { hv.currentTime = v.currentTime; } catch (e) {}
+      const pl = hv.play(); if (pl) pl.catch(() => {});
+      setTimeout(() => { fly.style.opacity = '0'; setTimeout(() => fly.remove(), 400); }, 120);
+    }, 880);
+  };
+  // keyboard: Enter on the internship card opens it too
+  document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.card[data-open]'); if (c && e.key === 'Enter') flyOpen(c); });
+
+  let stripCleanup = null;
+  const setupStrip = root => {
+    stripCleanup && stripCleanup(); stripCleanup = null;
+    const strip = root.querySelector('#ach'); if (!strip) return;
+    const track = strip.querySelector('.track'), group = strip.querySelector('.group'), n = ACH.length;
+    const fill = () => {
+      while (group.scrollWidth < strip.clientWidth + 400 && group.children.length < 40)
+        for (const c of [...group.children].slice(0, n)) group.appendChild(c.cloneNode(true));
+      track.querySelectorAll('.group[aria-hidden]').forEach(g => g.remove());
+      const copy = group.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('.card').forEach(c => c.removeAttribute('tabindex')); copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+      track.appendChild(copy);
+      track.style.setProperty('--dur', Math.round(group.scrollWidth / 60) + 's');   // ~60pt per second
+    };
+    fill();
+    const vid = (card, on) => { const v = card && card.querySelector('video'); if (!v) return; if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); };
+    track.addEventListener('pointerover', e => vid(e.target.closest('.card'), true));
+    track.addEventListener('pointerout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget) && !c.classList.contains('on')) vid(c, false); });
+    track.addEventListener('focusin', e => vid(e.target.closest('.card'), true));
+    track.addEventListener('focusout', e => vid(e.target.closest('.card'), false));
+    track.addEventListener('click', e => {
+      const card = e.target.closest('.card'); const was = card && card.classList.contains('on');
+      if (e.target.closest('a.card')) return;          // linked cards open their link
+      const op = e.target.closest('.card[data-open]'); if (op) { flyOpen(op); return; }
+      track.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')); track.querySelectorAll('video').forEach(v => v.pause());
+      if (card && !was) { card.classList.add('on'); vid(card, true); }
+    });
+    const off = e => { if (!e.target.closest('.ach .card')) track.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')); };
+    document.addEventListener('click', off);
+    stripCleanup = () => document.removeEventListener('click', off);
+  };
+
+  /* ---------- Project-page animations ---------- */
+  const fxHTML = (fx, W, H) => {
+    const box = r => `left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
+    const at = (L, cls) => `class="${cls}" data-g="${esc(L.g)}" data-t="${+L.t || 0}"`;
+    let h = '', svg = '';
+    const mq = {};
+    for (const L of fx.layers) {
+      if (L.k === 'img') {
+        if (L.a === 'zoom') h += `<div ${at(L, 'fxp')} style="${box(L.r)}"><img src="${esc(L.src)}" alt=""></div>`;
+        else h += `<img ${at(L, 'fxl fx-' + L.a)} src="${esc(L.src)}" alt="" style="${box(L.r)}">`;
+      } else if (L.k === 'shape') {
+        h += `<svg ${at(L, 'fxl fx-' + L.a)} style="${box(L.r)};overflow:visible" viewBox="${L.r.join(' ')}" aria-hidden="true"><path d="${esc(L.d)}" fill="${esc(L.fill)}"${L.eo ? ' fill-rule="evenodd"' : ''}/></svg>`;
+      } else if (L.k === 'path') {
+        svg += `<path ${at(L, 'fxpath' + (L.rev ? ' rev' : ''))} d="${esc(L.d)}" stroke="${esc(L.c)}" stroke-width="${L.w}" pathLength="1" style="--dur:${L.dur}ms"/>`;
+      } else if (L.k === 'dot') {
+        svg += `<circle ${at(L, 'fxdot')} cx="${L.cx}" cy="${L.cy}" r="${L.rad}" fill="${esc(L.fill)}"${L.c ? ` stroke="${esc(L.c)}" stroke-width="${L.w}"` : ''}/>`;
+      } else if (L.k === 'marq') (mq[L.mq] = mq[L.mq] || []).push(L);
+    }
+    if (svg) h += `<svg class="fxsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`;
+    for (const list of Object.values(mq)) {     // a strip of images that keeps moving left → right
+      list.sort((a, b) => a.r[0] - b.r[0]);
+      const top = Math.min(...list.map(t => t.r[1])) - 4, bot = Math.max(...list.map(t => t.r[1] + t.r[3])) + 4;
+      const span = list[list.length - 1].r[0] + list[list.length - 1].r[2] - list[0].r[0];
+      const gap = Math.max(12, (span - list.reduce((a, t) => a + t.r[2], 0)) / Math.max(1, list.length - 1));
+      const imgs = list.map((t, i) => `<img src="${esc(t.src)}" alt="" style="width:${t.r[2]}px;height:${t.r[3]}px">`).join('');
+      const reps = Math.max(2, Math.ceil(2 * W / (span + gap)));
+      const grp = `<div class="grp">${imgs.repeat(reps)}</div>`;
+      h += `<div class="fxm" style="left:0;top:${top}px;width:${W}px;height:${bot - top}px;--gap:${gap.toFixed(1)}px;--mqdur:${Math.round(reps * (span + gap) / 22)}s"><div class="trk">${grp}${grp.replace('<div class="grp">', '<div class="grp" aria-hidden="true">')}</div></div>`;
+    }
+    for (const G of fx.groups) h += `<div class="fxs" data-gid="${esc(G.id)}" data-thr="${G.thr}" style="${box(G.r)}"></div>`;
+    return h;
+  };
+  let fxio = null, fxTimers = [];
+  const startFX = (el, P) => {
+    fxio && fxio.disconnect(); fxTimers.forEach(clearTimeout); fxTimers = [];
+    const isProject = P.route !== 'home';
+    // live words that join an animation group (e.g. Ripple's style words)
+    if (P.fx) for (const L of P.fx.layers) if (L.k === 'span') {
+      const t = [...el.querySelectorAll('.t')].find(x => Math.abs(parseFloat(x.style.left) - L.at[0]) < 2 && Math.abs(parseFloat(x.style.top) - L.at[1]) < 2);
+      if (t) { t.classList.add('fx-' + L.a); t.dataset.g = L.g; t.dataset.t = L.t; }
+    }
+    const heads = isProject ? [...el.querySelectorAll('.t')].filter(t => parseFloat(t.style.fontSize) >= 28 && parseFloat(t.style.top) > 150 && !t.dataset.g) : [];
+    heads.forEach(t => t.classList.add('fxh'));
+    const sents = [...el.querySelectorAll('.fxs')].filter(x => +x.dataset.thr > 0);
+    if (!heads.length && !sents.length) return;
+    const play = gid => el.querySelectorAll(`[data-g="${CSS.escape(gid)}"]`).forEach(x => fxTimers.push(setTimeout(() => x.classList.add('in'), +x.dataset.t || 0)));
+    fxio = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      const t = en.target;
+      if (t.dataset.gid) {
+        const need = Math.min(+t.dataset.thr, .9 * innerHeight / Math.max(1, en.boundingClientRect.height));
+        if (en.intersectionRatio < need) return;
+        fxio.unobserve(t); play(t.dataset.gid);
+      } else { fxio.unobserve(t); t.classList.add('in'); }
+    }), {threshold: [0, .1, .2, .3, .35, .4, .45, .5, .55, .6, .7, .8, .9, 1]});
+    [...heads, ...sents].forEach(t => fxio.observe(t));
+  };
+
+  // Toolbox icons (PDF points: x, y, w, h), in order Fusion → Framer; Blender follows
+  const TOOLS = [[225,1235,38,35.2],[327.2,1237,37.3,36.5],[427,1237,38,37.2],[528.5,1236.8,36,35.7],[627.5,1238,33.5,33.2],[726.5,1236.8,35.5,38],[826,1239.2,23.5,32.8]].map(b => [b[0], Y(b[1]), b[2], b[3]]);
+  const TOOLNAMES = ['Fusion 360','Photoshop','Illustrator','InDesign','After Effects','SketchUp','Framer'];
+  // Contact row: icon and text boxes in PDF points
+  const CONTACT = [
+    {k:'phone', href:'tel:+918828158219', label:'+91 88281 58219', aria:'Call +91 88281 58219', icon:[409.3,1882.3,431.3,1911.0], text:[389.32,1917.38,68.75,12.19]},
+    {k:'insta', href:'https://www.instagram.com/anuj_1711/', label:'anuj_1711', aria:'Instagram @anuj_1711', icon:[502.3,1883.5,527.5,1908.7], text:[496.06,1917.38,38.21,12.19]},
+    {k:'mail', href:'mailto:aanujyadav.1711@gmail.com', label:'aanujyadav.1711@gmail.com', aria:'Email aanujyadav.1711@gmail.com', icon:[603.7,1886.3,629.0,1907.0], text:[558.13,1917.38,117.65,12.19]}
+  ].map(c => ({...c, icon: [c.icon[0], Y(c.icon[1]), c.icon[2], Y(c.icon[3])], text: [c.text[0], Y(c.text[1]), c.text[2], c.text[3]]}));   // y positions on the home page, in PDF points
+  const TITLES = {home:'Portfolio', 'creations-chord':'Creations Chord'}; PROJECTS.forEach(p => TITLES[p.r] = p.name);
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stage = document.getElementById('stage'), pg = document.getElementById('pg'), next = document.getElementById('next');
+  const dd = document.getElementById('dd'), ddb = document.getElementById('ddb'), plist = document.getElementById('plist');
+  plist.innerHTML = PROJECTS.map(p => p.soon ? `<span class="soon"><span>${esc(p.n)}</span>${esc(p.name)}<em>Soon</em></span>`
+    : `<a href="#${p.r}" data-p="${p.r}"><span>${esc(p.n)}</span>${esc(p.name)}</a>`).join('');
+
+  let pages = null, cur = null, scale = 1, liquids = [], io = null;
+
+  /* Liquid cursor reveal: chrome by default, the real photo shows through a gooey opening that melts back */
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PHOTOS = {};
+  const photo = r => PHOTOS[r] || (PHOTOS[r] = Object.assign(new Image(), {src: `reveal/${r}.webp`, decoding: 'async'}));
+  class Liquid {
+    constructor(a, t) {
+      this.a = a; this.t = t; this.c = a.querySelector('canvas'); this.ctx = this.c.getContext('2d');
+      this.img = photo(t.r); this.pts = []; this.raf = 0; this.last = null; this.over = false;
+      // this tile's number and name: drawn in white inside the reveal, exactly over the black PDF text
+      const pr = PROJECTS.find(p => p.r === t.r), names = pr ? [pr.n, pr.name] : []; this.lc = t.lc || '#fff';
+      this.labels = [...pgEl().querySelectorAll('.t')].filter(el => names.includes(el.textContent.trim()) &&
+        Math.abs(parseFloat(el.style.left) - (t.x + t.w / 2)) < t.w / 2 + 40 && Math.abs(parseFloat(el.style.top) - (t.y + t.h / 2)) < t.h / 2 + 40);
+      this.cell = 2.5;                                   // field resolution, in PDF points
+      this.gw = Math.ceil(t.w / this.cell); this.gh = Math.ceil(t.h / this.cell);
+      this.m = document.createElement('canvas'); this.m.width = this.gw; this.m.height = this.gh;
+      this.mctx = this.m.getContext('2d'); this.data = this.mctx.createImageData(this.gw, this.gh);
+      this.on = e => this.move(e);
+      this.charge = 0; this.lastT = 0; this.mode = 'trail'; this.R = 0;   // modes: trail → grow → full → shrink
+      a.addEventListener('pointerenter', e => { this.over = true; this.last = null; this.lastT = performance.now(); this.move(e); });
+      a.addEventListener('pointermove', this.on);
+      a.addEventListener('pointerleave', () => { this.over = false; this.last = null; this.charge = 0;
+        if (this.mode === 'grow' || this.mode === 'full') { this.mode = 'shrink'; this.t0 = performance.now(); this.R0 = this.R; if (!this.lobes) this.makeLobes(); this.go(); } });
+      a.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') this.flood(e); });
+      a.addEventListener('click', e => {            // touch: let the photo flood in, then open the project
+        if (this.touched) { e.preventDefault(); const h = a.getAttribute('href'); if (h) setTimeout(() => { location.hash = h; }, 420); this.touched = false; }
+      });
+      if (REDUCED) { this.c.style.opacity = 0; this.c.style.transition = 'opacity .3s'; a.addEventListener('pointerenter', () => this.c.style.opacity = 1); a.addEventListener('pointerleave', () => this.c.style.opacity = 0); }
+      this.img.complete ? this.size() : this.img.addEventListener('load', () => this.size(), {once: true});
+    }
+    size() {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      this.c.width = Math.max(1, Math.round(this.t.w * scale * dpr)); this.c.height = Math.max(1, Math.round(this.t.h * scale * dpr));
+      if (REDUCED || this.mode === 'full') this.paint(true);
+    }
+    local(e) {
+      const b = this.a.getBoundingClientRect();
+      return [(e.clientX - b.left) / b.width * this.gw, (e.clientY - b.top) / b.height * this.gh];
+    }
+    add(x, y, r) { this.pts.push({x, y, r, born: performance.now(), seed: Math.random() * 6.28, life: 1.6 + Math.random() * .5}); if (this.pts.length > 120) this.pts.shift(); }
+    move(e) {
+      if (REDUCED || e.pointerType === 'touch') return;
+      const [x, y] = this.local(e);
+      if (this.mode === 'grow' || this.mode === 'full') return;
+      // playing on the tile charges a full reveal (~1.75s of movement)
+      const now = performance.now(); this.charge += Math.min(60, now - this.lastT); this.lastT = now;
+      if (this.charge >= 800) {
+        this.mode = 'grow'; this.t0 = now; this.fx = x; this.fy = y; this.makeLobes();
+        this.Rmax = Math.max(...[[0, 0], [this.gw, 0], [0, this.gh], [this.gw, this.gh]].map(([cx, cy]) => Math.hypot(cx - x, cy - y))) + 3;
+        this.go(); return;
+      }
+      const base = 10 / this.cell;                    // ~10pt blob
+      if (this.last) {
+        const dx = x - this.last[0], dy = y - this.last[1], d = Math.hypot(dx, dy);
+        const steps = Math.min(8, Math.floor(d / 3.2));
+        for (let i = 1; i <= steps; i++) this.add(this.last[0] + dx * i / steps, this.last[1] + dy * i / steps, base * (0.85 + Math.min(.45, d / 30)));
+        if (steps) this.last = [x, y];
+      } else { this.add(x, y, base); this.last = [x, y]; }
+      this.go();
+    }
+    flood(e) {
+      this.touched = true; const [x, y] = this.local(e);
+      for (let i = 0; i < 14; i++) this.add(x + (Math.random() - .5) * 8, y + (Math.random() - .5) * 8, (30 + i * 5) / this.cell);
+      this.go();
+    }
+    makeLobes() {     // uneven bulges around the pool, each breathing at its own pace
+      this.lobes = Array.from({length: 8}, (_, k) => ({a: k / 8 * 6.283 + (Math.random() - .5) * .7, w: .6 + Math.random() * 1.4, ph: Math.random() * 6.283, s: .14 + Math.random() * .3, d: .7 + Math.random() * .5}));
+    }
+    go() { if (!this.raf) this.raf = requestAnimationFrame(n => this.frame(n)); }
+    stop() { cancelAnimationFrame(this.raf); this.raf = 0; }
+    frame(now) {
+      this.raf = 0;
+      const t = now / 1000;
+      if (this.mode === 'full') { this.pts = []; this.paint(true); return; }     // whole photo, nothing to animate
+      const pts = this.pts = this.pts.filter(p => (now - p.born) / 1000 < p.life);
+      const {gw, gh, data} = this, A = data.data;
+      // the spreading (or melting) pool: one big blob with gooey lobes around its rim
+      let flood = []; this.amp = 0;
+      if (this.mode === 'grow' || this.mode === 'shrink') {
+        const grow = this.mode === 'grow', p = Math.min(1, (now - this.t0) / (grow ? 1700 : 1300));
+        // liquid timing: a hesitant start, a surge, then it settles into the corners
+        const e = grow ? (p * p * (3 - 2 * p)) * (1 + .06 * Math.sin(p * 9.4)) : 1 - (p * p * (3 - 2 * p));
+        this.R = (grow ? this.Rmax : this.R0) * Math.max(0, Math.min(1.02, e));
+        this.amp = Math.sin(Math.PI * p);              // ripple strength for the photo distortion
+        if (p >= 1) { if (grow) { this.mode = 'full'; this.paint(true); return; } this.mode = 'trail'; this.R = 0; this.lobes = null; }
+        const R = this.R;
+        if (R > .5) {
+          const cx = this.fx + Math.sin(t * 1.3) * R * .06, cy = this.fy + Math.cos(t * 1.1) * R * .06;
+          flood.push([cx, cy, (R * .7) ** 2]);
+          for (const L of this.lobes) {
+            const ang = L.a + .3 * Math.sin(t * L.w + L.ph), dist = R * L.d * (1 + .22 * Math.sin(t * 1.7 * L.w + L.ph));
+            const rr = R * L.s * (1 + .3 * Math.sin(t * 2.4 + L.ph));
+            flood.push([cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist, rr * rr]);
+          }
+        }
+      }
+      // radius over a point's life: swells in, holds, then melts away
+      const live = pts.map(p => { const age = (now - p.born) / 1000, k = age / p.life;
+        const r = p.r * Math.min(1, age / .12) * (1 - k * k) * (1 + .09 * Math.sin(t * 5 + p.seed));
+        return [p.x, p.y, r * r]; }).concat(flood);
+      for (let y = 0, i = 3; y < gh; y++) for (let x = 0; x < gw; x++, i += 4) {
+        let f = 0;
+        for (let j = 0; j < live.length; j++) { const q = live[j], dx = x + .5 - q[0], dy = y + .5 - q[1]; f += q[2] / (dx * dx + dy * dy + .6); }
+        const a = (f - 1) / .14; A[i] = a <= 0 ? 0 : a >= 1 ? 255 : (a * a * (3 - 2 * a)) * 255 | 0;
+      }
+      this.mctx.putImageData(data, 0, 0);
+      this.paint(false);
+      if (pts.length || this.mode === 'grow' || this.mode === 'shrink') this.go(); else this.ctx.clearRect(0, 0, this.c.width, this.c.height);
+    }
+    paint(full) {
+      const {ctx, c, img} = this; if (!img.naturalWidth) return;
+      ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, c.width, c.height);
+      const s = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+      const ox = (c.width - w) / 2, oy = (c.height - h) / 2, amp = full ? 0 : (this.amp || 0) * 5 * (c.width / this.t.w);
+      if (amp > .5) {   // wavy, refracting liquid: the photo is drawn in thin strips, each nudged sideways
+        const st = Math.max(2, Math.round(c.height / 160)), tt = performance.now() / 1000;
+        ctx.drawImage(img, ox, oy, w, h);
+        for (let y = 0; y < c.height; y += st) {
+          const off = amp * Math.sin(y / c.height * 14 + tt * 5) * (0.6 + .4 * Math.sin(y / c.height * 5 - tt * 2));
+          ctx.drawImage(img, 0, (y - oy) / s, img.naturalWidth, st / s, ox + off, y, w, st);
+        }
+      } else ctx.drawImage(img, ox, oy, w, h);
+      const k = c.width / this.t.w;                   // canvas pixels per PDF point
+      ctx.fillStyle = this.lc; ctx.textBaseline = 'alphabetic';
+      for (const el of this.labels) {
+        const size = parseFloat(el.style.fontSize), ls = parseFloat(el.style.letterSpacing) || 0;
+        ctx.font = `400 ${size * k}px GI`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = (ls * k) + 'px';
+        ctx.fillText(el.textContent, (parseFloat(el.style.left) - this.t.x) * k, (parseFloat(el.style.top) + .95 * size - this.t.y) * k);
+      }
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      if (full) return;
+      ctx.globalCompositeOperation = 'destination-in'; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(this.m, 0, 0, c.width, c.height);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+  stage.innerHTML = '<p class="load">Loading…</p>' + stage.innerHTML;
+  const pgEl = () => document.getElementById('pg');
+
+  const fit = () => {
+    if (!cur || !cur.w) return;
+    const w = stage.clientWidth; scale = w / cur.w;
+    pgEl().style.transform = `scale(${scale})`;
+    stage.style.height = (cur.h * scale) + 'px';
+    liquids.forEach(l => l.size());
+  };
+
+  // Match each line of live text to the width it had in the PDF
+  const tune = () => {
+    // Use letter spacing (as the PDF does for tracked headings), not stretching
+    const els = [...pgEl().querySelectorAll('.t')].filter(el => !el.closest('.ct'));
+    els.forEach(el => { el.style.letterSpacing = ''; el.style.transform = ''; });
+    const got = els.map(el => el.getBoundingClientRect().width / scale);
+    els.forEach((el, k) => {
+      if (!el.dataset.w) return;
+      const want = +el.dataset.w, n = [...el.textContent].length;
+      if (!got[k] || Math.abs(want - got[k]) < .4) return;
+      if (n > 1) el.style.letterSpacing = ((want - got[k]) / n).toFixed(3) + 'px';
+      else el.style.transform = `scaleX(${Math.min(1.2, Math.max(.85, want / got[k]))})`;
+    });
+  };
+
+  const navFor = r => {
+    const i = LIVE.findIndex(p => p.r === r);
+    if (i < 0) { next.classList.remove('show'); return; }
+    const prev = LIVE[i - 1], nx = LIVE[i + 1];
+    next.innerHTML = (prev ? `<a href="#${prev.r}"><small>Previous</small>← ${esc(prev.name)}</a>` : `<a href="#home"><small>Back</small>← Index</a>`) +
+                     (nx ? `<a href="#${nx.r}"><small>Next project</small>${esc(nx.name)} →</a>` : `<a href="#home"><small>Back to</small>Index →</a>`);
+    next.classList.add('show');
+  };
+  const render = (route) => {
+    if (route === 'arc') {          // ARC-01 is a built page, not a PDF page
+      liquids.forEach(l => l.stop()); liquids = []; stripCleanup && stripCleanup(); stripCleanup = null;
+      fxio && fxio.disconnect(); io && io.disconnect();
+      const hero = document.getElementById('cchero'); hero.hidden = true; document.getElementById('ccvid').pause();
+      cur = {route: 'arc', lum: []}; stage.style.display = 'none'; pgEl().innerHTML = '';
+      ARC.start(); document.title = 'ARC-01 — Anuj Yadav'; navFor('arc'); return;
+    }
+    ARC.stop(); stage.style.display = '';
+    const P = pages.find(p => p.route === route) || pages[0];
+    cur = P;
+    const el = pgEl();
+    el.style.width = P.w + 'px'; el.style.height = P.h + 'px';
+    let html = P.slices.map(([src, y, h], k) =>
+      `<img class="bg" src="${esc(src)}" alt="" style="top:${y}px;height:${h}px" ${k > 1 ? 'loading="lazy"' : ''} decoding="async">`).join('');
+    html += P.spans.map(([x, y, w, h, size, f, col, text]) =>
+      `<span class="t f-${f}" ${w ? `data-w="${w}"` : ''} style="left:${x}px;top:${y}px;height:${h}px;line-height:${h}px;font-size:${size}px;color:${col}">${esc(text)}</span>`).join('');
+    if (P.fx) html += fxHTML(P.fx, P.w, P.h);
+    if (P.films) html += P.films.map(F => `<div class="pfilm" style="left:${F.x}px;top:${F.y}px;width:${F.w}px;color:${F.c}">` +
+      `<p class="k">${esc(F.kicker)}</p><h2>${esc(F.title)}</h2><p class="s">${esc(F.text)}</p>` +
+      `<video src="${esc(F.src)}" poster="${esc(F.poster)}" controls playsinline preload="metadata" aria-label="${esc(F.title)}" style="height:${F.vh}px"></video></div>`).join('');
+    html += P.links.map(L => `<a class="ext" href="${esc(L.u)}" target="_blank" rel="noopener" aria-label="Open link" style="left:${L.r[0]}px;top:${L.r[1]}px;width:${L.r[2]-L.r[0]}px;height:${L.r[3]-L.r[1]}px"></a>`).join('');
+    if (P.route === 'home') {
+      html += HOT.map(t => { const p = PROJECTS.find(q => q.r === t.r);
+        return `<a class="hot" href="#${t.r}" data-r="${t.r}" aria-label="Open project ${esc(p.n)} ${esc(p.name)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px"><canvas></canvas><span class="go">View ${esc(p.name)} ↗</span></a>`; }).join('');
+      html += `<span class="hint" style="right:58.5px;top:1511.75px">Hover to explore</span>`;
+      html += NEWTILES.map(t => { const p = PROJECTS.find(q => q.r === t.r), box = `left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px`;
+        return `<img class="tool" src="${esc(t.chrome)}" alt="Chrome render of ${esc(t.name)}" style="left:${t.c[0]}px;top:${t.c[1]}px;width:${t.c[2]}px;height:${t.c[3]}px">` +
+        t.lab.map(([x, y, size, txt]) => `<span class="t f-g" style="left:${x}px;top:${y}px;height:${size * 1.2}px;line-height:${size * 1.2}px;font-size:${size}px;color:#000">${esc(txt)}</span>`).join('') +
+        (p.soon ? `<div class="hot nolink" data-r="${t.r}" role="img" aria-label="${esc(t.name)}: hover to reveal, project page coming soon" style="${box}"><canvas></canvas></div>`
+                : `<a class="hot" href="#${t.r}" data-r="${t.r}" aria-label="Open project ${esc(p.n)} ${esc(p.name)}" style="${box}"><canvas></canvas><span class="go">View ${esc(p.name)} ↗</span></a>`); }).join('');
+      html += TOOLS.map((b, i) => `<img class="tool tbi" src="t-${i}.webp" alt="${esc(TOOLNAMES[i])}" style="--i:${i};left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px">`).join('');
+      html += `<img class="tool tbi" src="blender.svg" alt="Blender" style="--i:7;left:921px;top:${Y(1238)}px;width:34px;height:34px">`;
+      html += `<div class="sent" data-g="tb" style="left:40px;top:${Y(1225)}px;width:940px;height:60px"></div>`;
+      html += `<div class="sent" data-g="ct" style="left:380px;top:${Y(1880)}px;width:310px;height:55px"></div>`;
+      html += `<div class="vbar" style="left:515.5px;top:${Y(1978.5)}px;width:1.5px;height:14.75px"></div>`;
+      html += ABOUT_HTML();
+      html += '<div class="cts">' + CONTACT.map(c => {
+        const [ix0, iy0, ix1, iy1] = c.icon, [tx, ty, tw, th] = c.text;
+        const x0 = Math.min(ix0, tx) - 6, y0 = iy0 - 6, x1 = Math.max(ix1, tx + tw) + 6, y1 = ty + th + 6;
+        const ext = c.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ' target="_top"';
+        return `<a class="ct" href="${esc(c.href)}"${ext} aria-label="${esc(c.aria)}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px">` +
+          `<img src="c-${c.k}.png" alt="" style="left:${ix0 - x0}px;top:${iy0 - y0}px;width:${ix1 - ix0}px;height:${iy1 - iy0}px">` +
+          `<span class="t f-g" data-w="${tw}" style="left:${tx - x0}px;top:${ty - y0}px;height:${th}px;line-height:${th}px;font-size:10.16px">${esc(c.label)}</span></a>`;
+      }).join('') + '</div>';
+      html += Object.entries(ANCHOR).map(([id, y]) => `<span id="${id}" style="position:absolute;left:0;top:${y}px"></span>`).join('');
+    }
+    liquids.forEach(l => l.stop()); liquids = [];
+    const hero = document.getElementById('cchero'), hv = document.getElementById('ccvid'), heroOn = P.route === 'creations-chord';
+    hero.hidden = !heroOn;
+    if (heroOn) { hv.preload = 'auto'; const pl = hv.play(); if (pl) pl.catch(() => {}); } else hv.pause();
+    stripCleanup && stripCleanup(); stripCleanup = null;
+    el.innerHTML = html;
+    startFX(el, P);
+    if (P.route === 'home') {
+      el.querySelectorAll('.hot').forEach(a => liquids.push(new Liquid(a, HOT.find(t => t.r === a.dataset.r) || NEWTILES.find(t => t.r === a.dataset.r))));
+      setupStrip(el);
+      // scroll-in animations: toolbox (title, then icons one by one) and the contact row
+      [...el.querySelectorAll('.t')].find(x => x.textContent.trim() === 'TOOLBOX')?.classList.add('tbt');
+      io && io.disconnect();
+      io = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return;
+        const g = en.target.dataset.g;
+        if (g === 'tb') el.querySelectorAll('.tbi, .tbt').forEach(x => x.classList.add('in'));
+        if (g === 'ct') el.querySelector('.cts')?.classList.add('in');
+        io.unobserve(en.target);
+      }), {threshold: .6});
+      el.querySelectorAll('.sent').forEach(x => io.observe(x));
+    }
+    fit();
+    document.fonts.ready.then(tune);
+    document.title = (P.route === 'home' ? 'Anuj Yadav — Portfolio' : `${TITLES[P.route]} — Anuj Yadav`);
+
+    navFor(P.route);
+  };
+
+  const route = () => {
+    const h = (location.hash || '#home').slice(1);
+    const anchor = ANCHOR[h] !== undefined ? h : null;
+    const r = anchor ? 'home' : (h === 'arc' || pages.some(p => p.route === h) ? h : 'home');
+    if (!cur || cur.route !== r) render(r);
+    document.querySelectorAll('.menu [data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (anchor || r)));
+    ddb.classList.toggle('on', PROJECTS.some(p => p.r === r));
+    plist.querySelectorAll('a').forEach(a => a.classList.toggle('cur', a.dataset.p === r));
+    closeDD();
+    if (anchor) { const y = stage.offsetTop + ANCHOR[anchor] * scale - 80; scrollTo({top: Math.max(0, y), behavior: 'smooth'}); }
+    else scrollTo({top: 0});
+  };
+
+  const closeDD = () => { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); };
+  ddb.addEventListener('click', e => { e.stopPropagation(); const o = !dd.classList.contains('open'); dd.classList.toggle('open', o); ddb.setAttribute('aria-expanded', String(o)); });
+  dd.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { dd.classList.add('open'); ddb.setAttribute('aria-expanded', 'true'); } });
+  dd.addEventListener('mouseleave', () => { if (matchMedia('(hover:hover)').matches) closeDD(); });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) closeDD(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
+  document.querySelector('.cue').addEventListener('click', e => { e.preventDefault(); scrollTo({top: stage.offsetTop - 70, behavior: 'smooth'}); });
+
+  // Clicking a link to the hash already showing (e.g. About twice) should still scroll
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
+
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 60); });
+  // the glass island switches to light text over dark parts of the page, like iOS
+  const bar = document.querySelector('.bar'); let tone = 0;
+  const toneCheck = () => {
+    tone = 0; if (!cur) return;
+    const hero = document.getElementById('cchero');
+    let dark;
+    if (!hero.hidden && scrollY < hero.offsetHeight - 40) dark = true;
+    else { const y = (scrollY + 40 - stage.offsetTop) / scale, L = cur.lum || []; const v = L[Math.max(0, Math.min(L.length - 1, Math.floor(y / 8)))]; dark = v !== undefined && v < .45; }
+    bar.classList.toggle('dark', !!dark);
+  };
+  addEventListener('scroll', () => { if (!tone) tone = requestAnimationFrame(toneCheck); }, {passive: true});
+  addEventListener('hashchange', () => setTimeout(toneCheck, 50));
+  addEventListener('hashchange', route);
+
+  try { localStorage.removeItem('anuj-portfolio-edits-v1'); } catch (e) {}   // clear any edits saved by the old edit mode
+
+  fetch('pages.json').then(r => r.json()).then(d => {
+    pages = d; stage.querySelector('.load')?.remove(); route(); toneCheck();
+  }).catch(() => { stage.querySelector('.load').textContent = 'The pages could not load. Please refresh.'; });
+}
+</script>
+</body>
+</html>
