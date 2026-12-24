@@ -1677,14 +1677,13 @@ body.intro .bar{opacity:0;pointer-events:none}
 <div id="intro" hidden aria-label="Opening animation">
   <video id="ivid" src="intro/lamp.mp4" muted playsinline preload="auto"></video>
   <audio id="isfx" src="intro/lamp-sound.mp3" preload="auto"></audio>
-  <div class="ctl"><button type="button" id="isnd" aria-pressed="false">Sound on</button><button type="button" id="iskip">Skip intro</button></div>
+
 </div>
 <script>
 {
-  // Plays once per visit, on the home page only, and never for reduced motion.
-  let seen = false; try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
+  // Plays every time the home page is opened (not for reduced motion).
   const h = location.hash.slice(1);
-  if (!seen && (h === '' || h === 'home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) startIntro();
+  if ((h === '' || h === 'home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) startIntro();
 
   function startIntro() {
     const box = document.getElementById('intro'), vid = document.getElementById('ivid'), sfx = document.getElementById('isfx');
@@ -1707,8 +1706,8 @@ body.intro .bar{opacity:0;pointer-events:none}
         left = sr.left + O.x * s - RING.x * w; top = sr.top + O.y * s - RING.y * hgt;
       } else {
         w = Math.max(innerWidth, innerHeight * 16 / 9); hgt = w * 9 / 16;
-        left = Math.min(0, Math.max(innerWidth - w, innerWidth / 2 - .7 * w));   // keep the lamp in view on narrow screens
-        top = Math.min(0, Math.max(innerHeight - hgt, innerHeight / 2 - .45 * hgt));
+        left = Math.min(0, Math.max(innerWidth - w, innerWidth / 2 - .76 * w));   // keep the lamp in view on narrow screens
+        top = innerHeight - hgt;   // crop from the top so the whole lamp stays in view
       }
       Object.assign(vid.style, {width: w + 'px', height: hgt + 'px', transform: `translate(${left}px,${top}px)`});
     };
@@ -1781,15 +1780,12 @@ body.intro .bar{opacity:0;pointer-events:none}
       timers.forEach(clearTimeout); anims.forEach(a => a.finish());
       cover && cover.remove(); art && art.remove();
       box.remove(); document.body.classList.remove('intro');
-      try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+      gestures.forEach(g => removeEventListener(g, unlock, true));
       removeEventListener('resize', place);
     }
-    const playSound = () => { if (!soundOn) return; sfx.currentTime = Math.min(vid.currentTime, sfx.duration || 99); const p = sfx.play(); if (p && p.catch) p.catch(() => {}); };
-    document.getElementById('isnd').addEventListener('click', e => {
-      soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', soundOn); e.currentTarget.textContent = soundOn ? 'Sound off' : 'Sound on';
-      if (soundOn) playSound(); else sfx.pause();
-    });
-    document.getElementById('iskip').addEventListener('click', () => { sfx.pause(); if (!art) { finish(); return; } finish(); });
+    const syncSound = () => { sfx.currentTime = Math.min(vid.currentTime, sfx.duration || 99); return sfx.play(); };
+    const unlock = () => { if (done) return; const p = syncSound(); if (p && p.then) p.then(() => gestures.forEach(g => removeEventListener(g, unlock, true))).catch(() => {}); };
+    const gestures = ['pointerdown', 'touchend', 'keydown', 'click'];
     vid.addEventListener('error', finish);
     addEventListener('resize', place);
 
@@ -1798,9 +1794,12 @@ body.intro .bar{opacity:0;pointer-events:none}
       const img = document.querySelector('#pg img.bg[src*="home-a"]');
       if (!img) return setTimeout(ready, 60);
       mount(); place();
-      const go = () => { const p = vid.play(); if (p && p.catch) p.catch(finish); requestAnimationFrame(tint); };
-      vid.readyState >= 2 ? go() : vid.addEventListener('canplay', go, {once: true});
-      timers.push(setTimeout(() => { if (!handed && vid.currentTime < .1) finish(); }, 8000));   // never hold the page hostage to a slow film
+      // Start at once: phones (iOS) only begin loading a film once play() is called
+      const p = vid.play(); if (p && p.catch) p.catch(finish);
+      requestAnimationFrame(tint);
+      const sp = syncSound();                                     // sound on by default...
+      if (sp && sp.catch) sp.catch(() => gestures.forEach(g => addEventListener(g, unlock, true)));   // ...or from the first tap where the browser insists
+      timers.push(setTimeout(() => { if (!handed && vid.currentTime < .1) finish(); }, 12000));   // never hold the page hostage to a slow film
     };
     ready();
   }
