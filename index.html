@@ -1669,6 +1669,12 @@ window.ARC = (() => {
 #intro.handoff video{opacity:0}
 #intro.handoff .ctl{opacity:0}
 body.intro{overflow:hidden}
+#intro .turn{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;color:#111;font-family:GI,system-ui,sans-serif;text-align:center;padding:24px}
+#intro.portrait .turn{display:flex}
+#intro .turn p{margin:0;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+#intro .turn small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#888}
+#intro .turn svg{width:74px;height:74px;animation:turnph 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes turnph{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 body.intro .bar{opacity:0;pointer-events:none}
 .bar{transition:opacity .8s ease,background .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}
 .pg .icover{position:absolute;background:#fff;transition:opacity .7s ease}
@@ -1677,6 +1683,7 @@ body.intro .bar{opacity:0;pointer-events:none}
 <div id="intro" hidden aria-label="Opening animation">
   <video id="ivid" src="intro/lamp.mp4" muted playsinline preload="auto"></video>
   <audio id="isfx" src="intro/lamp-sound.mp3" preload="auto"></audio>
+  <div class="turn" role="status"><svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="2.5" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5"/><path d="M29 51h6"/></svg><p>Turn your phone sideways</p><small>The intro plays in landscape</small></div>
 
 </div>
 <script>
@@ -1801,7 +1808,13 @@ body.intro .bar{opacity:0;pointer-events:none}
       if (sp && sp.catch) sp.catch(() => gestures.forEach(g => addEventListener(g, unlock, true)));   // ...or from the first tap where the browser insists
       timers.push(setTimeout(() => { if (!handed && vid.currentTime < .1) finish(); }, 12000));   // never hold the page hostage to a slow film
     };
-    ready();
+    // On phones held upright, wait until the phone is turned sideways, then play
+    const upright = () => matchMedia('(pointer: coarse)').matches && innerHeight > innerWidth;
+    if (upright()) {
+      box.classList.add('portrait');
+      const turned = () => { if (upright()) return; box.classList.remove('portrait'); removeEventListener('resize', turned); scrollTo(0, 0); setTimeout(ready, 250); };
+      addEventListener('resize', turned);
+    } else ready();
   }
 }
 </script>
