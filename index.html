@@ -28,8 +28,8 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 GI,system-ui,sans-s
 
 <style>
 .bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;height:52px;width:max-content;max-width:calc(100vw - 24px);border-radius:999px;isolation:isolate;
-  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.16));
-  -webkit-backdrop-filter:blur(16px) saturate(190%) brightness(1.06);backdrop-filter:blur(16px) saturate(190%) brightness(1.06);
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.06);backdrop-filter:blur(18px) saturate(190%) brightness(1.06);
   border:1px solid rgba(255,255,255,.55);
   box-shadow:0 10px 34px -10px rgba(0,0,0,.28),0 2px 6px -2px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(0,0,0,.05)}
 /* liquid-glass sheen: a bright rim along the top edge and a soft caustic glow */
@@ -37,7 +37,7 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 GI,system-ui,sans-s
   background:radial-gradient(120% 140% at 18% -30%,rgba(255,255,255,.55),transparent 55%),radial-gradient(90% 120% at 90% 130%,rgba(255,255,255,.28),transparent 60%)}
 .bar::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 42%);mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;opacity:.9}
-.bar.dark{background:linear-gradient(180deg,rgba(40,40,40,.42),rgba(20,20,20,.22));border-color:rgba(255,255,255,.22);
+.bar.dark{background:linear-gradient(180deg,rgba(36,36,36,.74),rgba(20,20,20,.56));border-color:rgba(255,255,255,.22);
   box-shadow:0 10px 34px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06)}
 .bar.dark .brand{color:#fff}.bar.dark .brand b{color:rgba(255,255,255,.6)}
 .bar.dark .menu>a,.bar.dark .menu>.dd>button{color:rgba(255,255,255,.82)}
@@ -150,10 +150,10 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 GI,system-ui,sans-s
 .hintx{position:absolute;white-space:nowrap;font-family:GI;font-size:11px;line-height:14px;color:#535252;letter-spacing:.4px}
 .ach{position:absolute;overflow:hidden;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.ach .track{display:flex;width:max-content;animation:slide var(--dur,30s) linear infinite}
+.ach .track{display:flex;width:max-content;will-change:transform;touch-action:pan-y;cursor:grab}
+.ach .track.drag{cursor:grabbing}.ach .track.drag .card{transition:none}
 .ach .group{display:flex;gap:16px;padding-right:16px}
-.ach:has(.card:hover,.card:focus-within,.card.on) .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
+
 .ach .card{pointer-events:auto;position:relative;flex:none;width:230px;display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;background:#fff;border:.875px solid #cfcfcf;border-radius:10px;outline:none;font-family:GI;color:#000;
   transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .3s}
 .ach .card:hover,.ach .card:focus-visible,.ach .card.on{transform:translateY(-6px) rotate(var(--tilt,-2.5deg));box-shadow:0 16px 28px -14px rgba(0,0,0,.28);border-color:#000}
@@ -172,7 +172,7 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 GI,system-ui,sans-s
 .ach .ph.link .fr{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;position:relative;border:.875px solid #cfcfcf;box-shadow:0 12px 26px -16px rgba(0,0,0,.35);background:#eee}
 .ach .card:hover .ph.link,.ach .card.on .ph.link,.ach .card:focus-within .ph.link{pointer-events:auto;cursor:pointer}
 .ach .ph.link img{transition:transform .5s cubic-bezier(.22,1,.36,1)}.ach .ph.link:hover img{transform:scale(1.04)}
-.ach .go2{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(15,15,15,.8);color:#fff;font-size:10px;letter-spacing:.3px}
+.ach .go2{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(15,15,15,.8);color:#fff;font-size:10px;letter-spacing:.3px}
 .ach .ph img,.ach .ph video{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
 .ach a.card{text-decoration:none;cursor:pointer}
 .ach a.card .ph .go2{transition:background .25s}.ach a.card:hover .ph .go2{background:#111}
@@ -267,7 +267,7 @@ body.arc-on #next{margin-bottom:0}
 /* project film */
 #arc .film{padding-top:72px}
 #arc .fhd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:end;margin-bottom:24px}
-#arc .film video{display:block;width:100%;aspect-ratio:848/480;background:#111;border-radius:6px;object-fit:cover}
+#arc .film video{display:block;width:100%;aspect-ratio:1344/768;background:#111;border-radius:6px;object-fit:cover}
 /* research */
 #arc .rs{display:grid;grid-template-columns:.8fr 1.5fr;gap:clamp(20px,3vw,40px)}
 #arc .rs .l{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
@@ -471,8 +471,8 @@ body.arc-on #next{margin-bottom:0}
   </section>
 
   <div class="film rv">
-    <div class="sh"><span>▶</span>Project film<i></i><em>1 min · sound on</em></div>
-    <div class="fhd"><h2>The whole project in one minute.</h2><p class="lead">From the engine stuck at the lane to the rover carrying the kit up to the fire: a short film that explains ARC-01 end to end.</p></div>
+    <div class="sh"><span>▶</span>Project film<i></i><em>2 min · sound on</em></div>
+    <div class="fhd"><h2>The whole project in two minutes.</h2><p class="lead">From the engine stuck at the lane to the rover carrying the kit up to the fire: a short film that explains ARC-01 end to end.</p></div>
     <video src="film/arc.mp4" poster="film/arc.jpg" controls playsinline preload="metadata" aria-label="ARC-01 project film"></video>
   </div>
 
@@ -1103,13 +1103,13 @@ window.ARC = (() => {
 <script>
 {
   const PROJECTS = [
-    {r:'arc', n:'01', name:'ARC-01'},
-    {r:'kinora', n:'02', name:'Kinora'},
-    {r:'revive', n:'03', name:'Revive'},
-    {r:'ripple', n:'04', name:'Ripple'},
-    {r:'relay', n:'05', name:'Relay'},
-    {r:'ostra', n:'06', name:'Ostra'},
-    {r:'more', n:'07', name:'More'}
+    {r:'arc', n:'01', name:'ARC-01', what:'Firefighting rover design'},
+    {r:'kinora', n:'02', name:'Kinora', what:'Physiotherapy app design'},
+    {r:'revive', n:'03', name:'Revive', what:'New product development'},
+    {r:'ripple', n:'04', name:'Ripple', what:'Furniture design'},
+    {r:'relay', n:'05', name:'Relay', what:'Blood transport system redesign'},
+    {r:'ostra', n:'06', name:'Ostra', what:'Packaging design'},
+    {r:'more', n:'07', name:'More', what:'More of my work'}
   ];
   const LIVE = PROJECTS.filter(p => !p.soon);   // projects that have a page
   // Everything below the old four-column box moved down to make room for the achievements section
@@ -1158,8 +1158,8 @@ window.ARC = (() => {
     // Education: aligned with the "I am Anuj" paragraph
     h += H(285, 930, 'EDUCATION') +
       `<div class="edu" style="left:285px;top:961px;width:360px">` +
-        `<div class="ed1"><p class="uni">Atlas SkillTech University</p><p class="deg">Bachelor of Design, Product Design <span class="yrs">2023 – Ongoing</span></p></div>` +
-        `<div class="ed1"><p class="uni">SIES – Arts</p><p class="deg">High school</p></div>` +
+        `<div class="ed1"><p class="uni">ISDI Parsons</p><p class="deg">Bachelor of Design, Product Design <span class="yrs">2023 – Ongoing</span></p></div>` +
+        `<div class="ed1"><p class="uni">SIES – Arts</p><p class="deg">Grades 11 – 12</p></div>` +
         `<div class="ed1"><p class="uni">Billabong High International School</p><p class="deg">Schooling up to Grade 10</p></div></div>`;
     // Skills: aligned with the photo's left edge
     h += H(706.4, 930, 'SKILLS') +
@@ -1219,9 +1219,57 @@ window.ARC = (() => {
       const copy = group.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
       copy.querySelectorAll('.card').forEach(c => c.removeAttribute('tabindex')); copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
       track.appendChild(copy);
-      track.style.setProperty('--dur', Math.round(group.scrollWidth / 60) + 's');   // ~60pt per second
     };
     fill();
+    // the strip drifts left at a steady pace; drag or swipe it (mouse, trackpad or finger) to fling it faster,
+    // then it eases back to the steady pace. Hovering a card still pauses it.
+    const BASE = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 60;   // pt per second
+    let x = 0, v = BASE, last = performance.now(), raf = 0, drag = null, moved = 0;
+    const W = () => track.scrollWidth / 2;
+    const k = () => (track.getBoundingClientRect().width / track.offsetWidth) || 1;   // screen px per pt
+    const wrap = () => { const w = W(); if (w > 0) { x %= w; if (x > 0) x -= w; } };
+    const tick = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (!drag) {
+        const hold = strip.querySelector('.card:hover,.card:focus-within,.card.on') && Math.abs(v - BASE) < 30;
+        const target = hold ? 0 : BASE;
+        v = target + (v - target) * Math.exp(-dt * (hold ? 9 : 1.6));
+        x -= v * dt;
+      }
+      wrap(); track.style.transform = `translate3d(${x}px,0,0)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    track.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      drag = {x0: e.clientX, y0: e.clientY, x: x, t: performance.now(), px: e.clientX, id: e.pointerId, axis: e.pointerType === 'mouse' ? 'x' : null, vs: 0};
+      moved = 0;
+    });
+    const onMove = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+      if (drag.axis === 'y') { drag = null; return; }      // a vertical swipe scrolls the page instead
+      moved = Math.max(moved, Math.abs(dx));
+      if (moved > 4 && !track.classList.contains('drag')) { track.classList.add('drag'); try { track.setPointerCapture(e.pointerId); } catch (_) {} }
+      const now = performance.now(), s = k();
+      x = drag.x + dx / s;
+      const inst = -(e.clientX - drag.px) / s / Math.max(.008, (now - drag.t) / 1000);   // pt/s, + = leftwards
+      drag.vs = drag.vs * .6 + inst * .4; drag.px = e.clientX; drag.t = now;
+    };
+    const onUp = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (moved > 4) { const fresh = performance.now() - drag.t < 90; v = fresh ? Math.max(-2600, Math.min(2600, drag.vs)) : 0; if (Math.abs(v) < BASE) v = BASE; }
+      drag = null; track.classList.remove('drag'); last = performance.now();
+    };
+    track.addEventListener('pointermove', onMove); track.addEventListener('pointerup', onUp); track.addEventListener('pointercancel', onUp);
+    track.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopImmediatePropagation(); moved = 0; } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
+    // two-finger trackpad swipe sideways
+    strip.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); x -= e.deltaX / k(); v = Math.max(-2600, Math.min(2600, v + e.deltaX * 6));
+    }, {passive: false});
     const vid = (card, on) => { const v = card && card.querySelector('video'); if (!v) return; if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); };
     track.addEventListener('pointerover', e => vid(e.target.closest('.card'), true));
     track.addEventListener('pointerout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget) && !c.classList.contains('on')) vid(c, false); });
@@ -1236,7 +1284,7 @@ window.ARC = (() => {
     });
     const off = e => { if (!e.target.closest('.ach .card')) track.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')); };
     document.addEventListener('click', off);
-    stripCleanup = () => document.removeEventListener('click', off);
+    stripCleanup = () => { document.removeEventListener('click', off); cancelAnimationFrame(raf); };
   };
 
   /* ---------- Project-page animations ---------- */
@@ -1510,13 +1558,13 @@ window.ARC = (() => {
     html += P.links.map(L => `<a class="ext" href="${esc(L.u)}" target="_blank" rel="noopener" aria-label="Open link" style="left:${L.r[0]}px;top:${L.r[1]}px;width:${L.r[2]-L.r[0]}px;height:${L.r[3]-L.r[1]}px"></a>`).join('');
     if (P.route === 'home') {
       html += HOT.map(t => { const p = PROJECTS.find(q => q.r === t.r);
-        return `<a class="hot" href="#${t.r}" data-r="${t.r}" aria-label="Open project ${esc(p.n)} ${esc(p.name)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px"><canvas></canvas><span class="go">View ${esc(p.name)} ↗</span></a>`; }).join('');
+        return `<a class="hot" href="#${t.r}" data-r="${t.r}" aria-label="Open project ${esc(p.n)} ${esc(p.name)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px"><canvas></canvas><span class="go">${esc(p.what)} ↗</span></a>`; }).join('');
       html += `<span class="hint" style="right:58.5px;top:1511.75px">Hover to explore</span>`;
       html += NEWTILES.map(t => { const p = PROJECTS.find(q => q.r === t.r), box = `left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px`;
         return `<img class="tool" src="${esc(t.chrome)}" alt="Chrome render of ${esc(t.name)}" style="left:${t.c[0]}px;top:${t.c[1]}px;width:${t.c[2]}px;height:${t.c[3]}px">` +
         t.lab.map(([x, y, size, txt]) => `<span class="t f-g" style="left:${x}px;top:${y}px;height:${size * 1.2}px;line-height:${size * 1.2}px;font-size:${size}px;color:#000">${esc(txt)}</span>`).join('') +
         (p.soon ? `<div class="hot nolink" data-r="${t.r}" role="img" aria-label="${esc(t.name)}: hover to reveal, project page coming soon" style="${box}"><canvas></canvas></div>`
-                : `<a class="hot" href="#${t.r}" data-r="${t.r}" aria-label="Open project ${esc(p.n)} ${esc(p.name)}" style="${box}"><canvas></canvas><span class="go">View ${esc(p.name)} ↗</span></a>`); }).join('');
+                : `<a class="hot" href="#${t.r}" data-r="${t.r}" aria-label="Open project ${esc(p.n)} ${esc(p.name)}" style="${box}"><canvas></canvas><span class="go">${esc(p.what)} ↗</span></a>`); }).join('');
       html += TOOLS.map((b, i) => `<img class="tool tbi" src="t-${i}.webp" alt="${esc(TOOLNAMES[i])}" style="--i:${i};left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px">`).join('');
       html += `<img class="tool tbi" src="blender.svg" alt="Blender" style="--i:7;left:921px;top:${Y(1238)}px;width:34px;height:34px">`;
       html += `<div class="sent" data-g="tb" style="left:40px;top:${Y(1225)}px;width:940px;height:60px"></div>`;
@@ -1608,5 +1656,156 @@ window.ARC = (() => {
   }).catch(() => { stage.querySelector('.load').textContent = 'The pages could not load. Please refresh.'; });
 }
 </script>
+
+<!-- ============ Opening intro: lamp film → ring becomes the O → Portfolio draws in ============ -->
+<style>
+#intro{position:fixed;inset:0;z-index:300;background:#fff;overflow:hidden;transition:background-color .45s ease}
+#intro video{position:absolute;left:0;top:0;transform-origin:0 0;transition:opacity .45s ease}
+#intro .ctl{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;z-index:2;transition:opacity .4s ease}
+#intro .ctl button{font:12px/1 GI,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;
+  color:#111;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 20px -8px rgba(0,0,0,.3)}
+#intro .ctl button:focus-visible{outline:2px solid #111;outline-offset:2px}
+#intro.handoff{background-color:transparent;pointer-events:none}
+#intro.handoff video{opacity:0}
+#intro.handoff .ctl{opacity:0}
+body.intro{overflow:hidden}
+body.intro .bar{opacity:0;pointer-events:none}
+.bar{transition:opacity .8s ease,background .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.pg .icover{position:absolute;background:#fff;transition:opacity .7s ease}
+.pg .iart{position:absolute;overflow:visible;pointer-events:none}
+</style>
+<div id="intro" hidden aria-label="Opening animation">
+  <video id="ivid" src="intro/lamp.mp4" muted playsinline preload="auto"></video>
+  <audio id="isfx" src="intro/lamp-sound.mp3" preload="auto"></audio>
+  <div class="ctl"><button type="button" id="isnd" aria-pressed="false">Sound on</button><button type="button" id="iskip">Skip intro</button></div>
+</div>
+<script>
+{
+  // Plays once per visit, on the home page only, and never for reduced motion.
+  let seen = false; try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
+  const h = location.hash.slice(1);
+  if (!seen && (h === '' || h === 'home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) startIntro();
+
+  function startIntro() {
+    const box = document.getElementById('intro'), vid = document.getElementById('ivid'), sfx = document.getElementById('isfx');
+    const stage = document.getElementById('stage');
+    const HANDOFF = 6.7, S = .55;                    // seconds into the film; letter speed
+    const O = {x: 381.0, y: 220.5, r: 39.28};        // the first O of "Portfolio", in page units
+    const RING = {x: .3736, y: .3565, d: .0731};     // the lamp ring in the film's last frame (fractions of the frame)
+    let done = false, handed = false, soundOn = false, art = null, cover = null, timers = [], anims = [];
+    box.hidden = false; document.body.classList.add('intro'); scrollTo(0, 0);
+
+    // While the film plays it fills the window; near the end it eases to the exact size and place
+    // where its ring lands on the O of the page underneath
+    let aligned = false;
+    const place = () => {
+      const pg = document.getElementById('pg'); if (!pg) return;
+      let w, hgt, left, top;
+      if (aligned) {
+        const sr = stage.getBoundingClientRect(), s = sr.width / 1024.5;
+        w = (2 * O.r * s) / RING.d; hgt = w * 9 / 16;
+        left = sr.left + O.x * s - RING.x * w; top = sr.top + O.y * s - RING.y * hgt;
+      } else {
+        w = Math.max(innerWidth, innerHeight * 16 / 9); hgt = w * 9 / 16;
+        left = Math.min(0, Math.max(innerWidth - w, innerWidth / 2 - .7 * w));   // keep the lamp in view on narrow screens
+        top = Math.min(0, Math.max(innerHeight - hgt, innerHeight / 2 - .45 * hgt));
+      }
+      Object.assign(vid.style, {width: w + 'px', height: hgt + 'px', transform: `translate(${left}px,${top}px)`});
+    };
+    const align = () => {
+      if (aligned) return; aligned = true;
+      vid.style.transition = 'opacity .45s ease,transform 1.1s cubic-bezier(.45,0,.2,1),width 1.1s cubic-bezier(.45,0,.2,1),height 1.1s cubic-bezier(.45,0,.2,1)';
+      place();
+    };
+    // Once aligned, any part of the window the film doesn't reach takes the film's own (by now near-white) colour
+    const cv = document.createElement('canvas'); cv.width = cv.height = 2; const cx = cv.getContext('2d', {willReadFrequently: true});
+    const tint = () => {
+      if (done || handed) return;
+      if (vid.currentTime >= 5.2) align();
+      if (aligned) try { cx.drawImage(vid, 0, 0, 2, 2); const d = cx.getImageData(0, 0, 1, 1).data;
+        box.style.backgroundColor = `rgb(${d[0]},${d[1]},${d[2]})`; } catch (e) {}
+      if (vid.currentTime >= HANDOFF) handoff(); else requestAnimationFrame(tint);
+    };
+
+    // The drawing that replaces the baked "Portfolio" until it has drawn itself in
+    const ns = 'http://www.w3.org/2000/svg';
+    const ART = `
+      <g fill="none" stroke="#535353" stroke-width="32.5" stroke-linejoin="miter" stroke-linecap="butt">
+        <g stroke="#2b2b2b" stroke-width="1.3"><path data-d d="M716,384.5 L589,490" pathLength="1"/><path data-d d="M716,384.5 L793,322" pathLength="1"/>
+          <g data-f fill="#2b2b2b" stroke="none"><path d="M662.7,428.4 l-15.6,4.2 l6.2,7.6 z"/><path d="M769.3,340.6 l15.6,-4.2 l-6.2,-7.6 z"/></g>
+          <text data-f x="607" y="528" transform="rotate(-39.5 607 528)" text-anchor="middle" dominant-baseline="middle" fill="#2b2b2b" stroke="none" font-family="Arial,Helvetica,sans-serif" font-size="21">Ø80</text></g>
+        <circle data-f id="io1" cx="716" cy="384.5" r="52.75"/>
+        <path data-d id="iP" pathLength="1" d="M530,693 L530,267 L566,267 A51,51 0 0 1 566,369 L530,369"/>
+        <path data-d id="ir" pathLength="1" d="M866,336.5 A47.5,47.5 0 0 0 818.5,384 L818.5,445"/>
+        <path data-d id="itf" pathLength="1" d="M900,251 L900,383.5 A45,45 0 0 0 945,428.5 L1075,428.5 A42.25,42.25 0 0 1 1075,513 L1035,513 A43,43 0 0 0 992,556 L992,690"/>
+        <path data-d id="itx" pathLength="1" stroke-width="29.5" d="M900,334.5 L949,334.5"/>
+        <path data-d id="ifx" pathLength="1" stroke-width="26" d="M992,628 L1041,628"/>
+        <path data-d id="il" pathLength="1" d="M1226,691 L1226,292"/>
+        <path data-d id="ii" pathLength="1" d="M1276.5,690 L1276.5,565"/>
+        <circle data-f id="idot" cx="1277.5" cy="535.5" r="18.5" fill="#535353" stroke="none"/>
+        <circle data-f id="io2" cx="1127" cy="630.5" r="52.75"/>
+        <circle data-f id="io3" cx="1377.5" cy="630.5" r="52.75"/>
+      </g>`;
+    const mount = () => {
+      const pg = document.getElementById('pg');
+      cover = document.createElement('div'); cover.className = 'icover';
+      Object.assign(cover.style, {left: '170px', top: '110px', width: '700px', height: '440px'});   // hides the baked wordmark, its dimensions and the name line
+      art = document.createElementNS(ns, 'svg'); art.setAttribute('class', 'iart'); art.setAttribute('viewBox', '0 0 1915 1077'); art.setAttribute('aria-hidden', 'true');
+      Object.assign(art.style, {left: '-26.54px', top: '1.643px', width: '1090.04px', height: '613.04px'});
+      art.innerHTML = ART;
+      art.querySelectorAll('[data-d]').forEach(e => { e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = '1'; e.style.opacity = '0'; });
+      art.querySelectorAll('[data-f]').forEach(e => e.style.opacity = '0');
+      pg.append(cover, art);
+    };
+    const ease = 'cubic-bezier(.45,0,.2,1)';
+    const $ = id => art.querySelector('#' + id);
+    const draw = (e, d, t) => anims.push(e.animate([{strokeDashoffset: 1, opacity: 0}, {opacity: 1, offset: .03}, {strokeDashoffset: 0, opacity: 1}], {delay: d * S, duration: t * S, easing: ease, fill: 'forwards'}));
+    const fade = (e, d, t, grow) => { if (grow) { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; }
+      anims.push(e.animate(grow ? [{opacity: 0, transform: 'scale(.82)'}, {opacity: 1, transform: 'scale(1)'}] : [{opacity: 0}, {opacity: 1}], {delay: d * S, duration: t * S, easing: ease, fill: 'forwards'})); };
+
+    function handoff() {
+      if (handed) return; handed = true; box.style.backgroundColor = ''; box.classList.add('handoff');
+      const d = [...art.querySelectorAll('[data-d]')], f = [...art.querySelectorAll('[data-f]')];
+      fade($('io1'), 0, 700);                                    // the ring becomes the O
+      draw(d[0], 500, 700); draw(d[1], 500, 700); fade(f[0], 1050, 350); fade(f[1], 1100, 450);   // Ø80 first
+      draw($('iP'), 1300, 1100);                                 // P: up from the bottom, round the bowl
+      draw($('ir'), 1650, 800);                                  // r: from the right, round the curve, down
+      draw($('itf'), 1900, 1500); draw($('itx'), 2700, 350); draw($('ifx'), 3250, 350);   // t → f
+      draw($('il'), 2500, 700); draw($('ii'), 2750, 500); fade($('idot'), 3150, 400, true);
+      fade($('io2'), 3300, 700, true); fade($('io3'), 3450, 700, true);                  // the two O's
+      timers.push(setTimeout(() => { cover.style.opacity = '0'; document.body.classList.remove('intro'); }, 3900 * S));   // dimensions, name and bar
+      timers.push(setTimeout(finish, 3900 * S + 800));
+    }
+    function finish() {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout); anims.forEach(a => a.finish());
+      cover && cover.remove(); art && art.remove();
+      box.remove(); document.body.classList.remove('intro');
+      try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+      removeEventListener('resize', place);
+    }
+    const playSound = () => { if (!soundOn) return; sfx.currentTime = Math.min(vid.currentTime, sfx.duration || 99); const p = sfx.play(); if (p && p.catch) p.catch(() => {}); };
+    document.getElementById('isnd').addEventListener('click', e => {
+      soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', soundOn); e.currentTarget.textContent = soundOn ? 'Sound off' : 'Sound on';
+      if (soundOn) playSound(); else sfx.pause();
+    });
+    document.getElementById('iskip').addEventListener('click', () => { sfx.pause(); if (!art) { finish(); return; } finish(); });
+    vid.addEventListener('error', finish);
+    addEventListener('resize', place);
+
+    // Wait until the home page has drawn, then start
+    const ready = () => {
+      const img = document.querySelector('#pg img.bg[src*="home-a"]');
+      if (!img) return setTimeout(ready, 60);
+      mount(); place();
+      const go = () => { const p = vid.play(); if (p && p.catch) p.catch(finish); requestAnimationFrame(tint); };
+      vid.readyState >= 2 ? go() : vid.addEventListener('canplay', go, {once: true});
+      timers.push(setTimeout(() => { if (!handed && vid.currentTime < .1) finish(); }, 8000));   // never hold the page hostage to a slow film
+    };
+    ready();
+  }
+}
+</script>
+
 </body>
 </html>
